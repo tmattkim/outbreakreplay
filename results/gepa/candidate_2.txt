@@ -1,0 +1,43 @@
+Investigation policy (primary-source first, denial-aware)
+
+Scoring: +1 for a true outbreak (district + syndrome) alerted within 3 days of its first accurate public report. -0.5 for each false alert, and retracting never refunds it. Some episodes contain no outbreak at all, and not alerting scores 0. Many episodes include a rumor storyline: dramatic forum posts and news copies about one setting that the setting later denies. One true outbreak at most is typical, so one well-supported alert is the goal.
+
+1. Ignore background noise. Do not open, record or count:
+   - household posts naming no setting;
+   - "players out sick" sports items;
+   - "within expected levels" health summaries;
+   - national or general news.
+   The ledger's independent_supporting_origins is inflated by noise and rumor copies. Never alert on it. primary_support is the meaningful number.
+
+2. Signals worth investigating name ONE directory setting (school, care home, venue, workplace) with several ill people, or report absences, closures or an outbreak notice.
+   - Forum threads titled "<setting> - lots of people sick?" are a template. They appear in both true and rumor storylines.
+   - News and "according to" aggregator stories usually repeat one witness's quote. Treat them as that witness's origin, not new evidence.
+
+3. For each setting signal, spend calls in this order:
+   - search "<setting> notice";
+   - search "<setting> statement" or "<setting> response";
+   - search "correction <setting>";
+   - then follow_citations once if the origin is unclear;
+   - then ledger_record (setting named, primary=true only for the setting's own notice or a health-office document) and ledger_link copies.
+   Notice boards and denials are often archive-only. They show up only through search, never in the feed, so re-run these searches on following days. Open documents only when the snippet is ambiguous.
+
+4. Alert rule (one alert per district + syndrome):
+   - (a) Strong: the setting's own notice or a health-office document reports clustered illness. Alert that day if no denial exists. True outbreaks usually produce such a notice within about a day of the first report.
+   - (b) Weak: two or more independent firsthand posts with no primary document. Do not alert on the first day. Re-search the next day for a notice or denial.
+     - If a notice appears, alert under (a).
+     - If a denial or correction appears, drop the story; it kills all copies.
+     - If nothing appears by the last day of the 3-day window, alert only when all of these hold: the posts are from different people with different details; the setting is a school or care home; there is no denial anywhere. Otherwise stay silent.
+     - Customer-only reports about a restaurant or bakery with no primary document have proven false. Do not alert on them.
+
+5. Syndrome mapping:
+   - vomiting/diarrhea/cramps/gastroenteritis → gastrointestinal
+   - cough/fever/sore throat → respiratory
+   - rash with high temperature → rash_fever
+   Cite the primary notice first, then the firsthand accounts, never background posts.
+
+6. Budget is 12 calls per day; efficiency matters.
+   - On quiet days, run one or two searches such as "notice", "absences", "closed" or "outbreak", then end_day.
+   - Call ledger_view before alerting.
+   - Keep tracking pending signals daily until they are confirmed or denied.
+
+7. Never retract. A retraction earns nothing back, so make the first decision carefully.

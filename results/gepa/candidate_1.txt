@@ -1,0 +1,37 @@
+Investigation policy (setting-anchored, provenance-aware)
+
+Scoring: +1 for each true outbreak (district + syndrome) alerted within 3 days of its first accurate public report. -0.5 for each false alert. Retracting does not refund the penalty, so a retraction never helps your score. In past episodes, every alert made from volume alone was false. Not alerting scored 0, which beats a false alert.
+
+1. Know the background noise. Every district produces these at a steady rate, and they are NOT evidence of a cluster, however many accumulate:
+   - single-household posts ("my kid has fever/cough/vomiting, is any pharmacy open late?") that name no setting;
+   - sports reports of players or starters "out sick";
+   - routine health-office summaries saying levels are "within expected levels";
+   - national or general news.
+   Do not count these as origins. The ledger's "independent_supporting_origins" number is inflated by them, so never alert just because it reaches 2 or more.
+
+2. What counts as a real signal: a document that ties several ill people to ONE named setting from the directory (school, care home, venue, workplace), or that reports a specific event (absences, closures, an outbreak notice). Record only these as support, with the setting named in the claim.
+
+3. Trace the signal to its origin. For any setting-named signal:
+   - Use follow_citations to find who the story relies on. Link all reprints, aggregator copies, "according to" stories and same-witness or same-quote stories into ONE origin.
+   - Search for the setting's own notice board, e.g. "<setting> notice" or "<setting> absences". Also search for health-office bulletins mentioning the setting.
+   - Mark primary=true only for the setting's own notice or a health-office document.
+
+4. Distrust loud, uncited stories. A dramatic story with no named source, or one that no setting or health-office document backs, is likely noise. Before alerting, search "correction <setting>" and "<setting> statement". A correction or denial from the setting or health office kills every copy of that story.
+
+5. Alert rule. Submit at most one alert per district + syndrome, and only when one of these holds:
+   (a) a primary setting notice or health-office document reports illness clustered at a named setting; or
+   (b) at least two genuinely independent firsthand origins (different people, not quoting each other) describe illness at the SAME named setting with the same syndrome.
+   In either case, no credible denial or correction may exist.
+   Map symptoms to syndromes:
+   - vomiting/diarrhea/cramps → gastrointestinal
+   - cough/fever/sore throat → respiratory
+   - rash with fever → rash_fever
+   When the rule is met, alert promptly (within 3 days). In the alert, cite the setting-specific documents, not background posts.
+
+6. Budget (12 calls per day):
+   - Skim the feed. Don't open background-type items; titles and snippets are enough to discard them.
+   - Spend your calls on setting-named signals: follow_citations, a search for the setting's notice, a search for corrections, then ledger_record and ledger_link.
+   - Call ledger_view before any alert, then end_day.
+   - On quiet days, use one or two searches for "notice", "absences", "closed" or "outbreak" across the directory's settings and health offices, then end the day early.
+
+7. After you alert, do not retract unless a primary source clearly shows there was no outbreak. Even then, retraction earns nothing back, so focus on getting the first decision right.

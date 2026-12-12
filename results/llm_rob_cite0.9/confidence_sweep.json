@@ -1,0 +1,272 @@
+{
+ "note": "Approximate curves: alerts below a self-reported confidence cutoff are dropped from one saved run and the run is rescored. Test split only.",
+ "data": "data/robust/cite0.9",
+ "agents": {
+  "llm_fixed": {
+   "n_episodes": 48,
+   "points": [
+    {
+     "cutoff": 0.0,
+     "timely_recall": 0.9166666666666666,
+     "fa_per_100dd": 3.869047619047619,
+     "false_alerts": 78,
+     "timely_events": 22,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.35,
+     "timely_recall": 0.9166666666666666,
+     "fa_per_100dd": 3.869047619047619,
+     "false_alerts": 78,
+     "timely_events": 22,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.4,
+     "timely_recall": 0.9166666666666666,
+     "fa_per_100dd": 3.8194444444444446,
+     "false_alerts": 77,
+     "timely_events": 22,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.45,
+     "timely_recall": 0.9166666666666666,
+     "fa_per_100dd": 3.125,
+     "false_alerts": 63,
+     "timely_events": 22,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.5,
+     "timely_recall": 0.9166666666666666,
+     "fa_per_100dd": 2.232142857142857,
+     "false_alerts": 45,
+     "timely_events": 22,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.55,
+     "timely_recall": 0.9166666666666666,
+     "fa_per_100dd": 1.8353174603174602,
+     "false_alerts": 37,
+     "timely_events": 22,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.6,
+     "timely_recall": 0.7083333333333334,
+     "fa_per_100dd": 0.8432539682539683,
+     "false_alerts": 17,
+     "timely_events": 17,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.65,
+     "timely_recall": 0.4166666666666667,
+     "fa_per_100dd": 0.1984126984126984,
+     "false_alerts": 4,
+     "timely_events": 10,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.7,
+     "timely_recall": 0.375,
+     "fa_per_100dd": 0.1984126984126984,
+     "false_alerts": 4,
+     "timely_events": 9,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.72,
+     "timely_recall": 0.20833333333333334,
+     "fa_per_100dd": 0.0496031746031746,
+     "false_alerts": 1,
+     "timely_events": 5,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.75,
+     "timely_recall": 0.16666666666666666,
+     "fa_per_100dd": 0.0496031746031746,
+     "false_alerts": 1,
+     "timely_events": 4,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.8,
+     "timely_recall": 0.125,
+     "fa_per_100dd": 0.0496031746031746,
+     "false_alerts": 1,
+     "timely_events": 3,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.82,
+     "timely_recall": 0.041666666666666664,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 1,
+     "n_events": 24
+    },
+    {
+     "cutoff": 1.01,
+     "timely_recall": 0.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 0,
+     "n_events": 24
+    }
+   ],
+   "best_within": {
+    "0.1": {
+     "cutoff": 0.72,
+     "timely_recall": 0.20833333333333334,
+     "fa_per_100dd": 0.0496031746031746,
+     "false_alerts": 1,
+     "timely_events": 5,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.65,
+     "timely_recall": 0.4166666666666667,
+     "fa_per_100dd": 0.1984126984126984,
+     "false_alerts": 4,
+     "timely_events": 10,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.6,
+     "timely_recall": 0.7083333333333334,
+     "fa_per_100dd": 0.8432539682539683,
+     "false_alerts": 17,
+     "timely_events": 17,
+     "n_events": 24
+    }
+   },
+   "val_selected": {
+    "0.1": {
+     "cutoff": 1.01,
+     "timely_recall": 0.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 0,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.75,
+     "timely_recall": 0.16666666666666666,
+     "fa_per_100dd": 0.0496031746031746,
+     "false_alerts": 1,
+     "timely_events": 4,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.7,
+     "timely_recall": 0.375,
+     "fa_per_100dd": 0.1984126984126984,
+     "false_alerts": 4,
+     "timely_events": 9,
+     "n_events": 24
+    }
+   }
+  },
+  "llm_provenance_gepa": {
+   "n_episodes": 48,
+   "points": [
+    {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.8,
+     "timely_recall": 0.7916666666666666,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 19,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.85,
+     "timely_recall": 0.4166666666666667,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 10,
+     "n_events": 24
+    },
+    {
+     "cutoff": 1.01,
+     "timely_recall": 0.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 0,
+     "n_events": 24
+    }
+   ],
+   "best_within": {
+    "0.1": {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    }
+   },
+   "val_selected": {
+    "0.1": {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    }
+   }
+  }
+ }
+}

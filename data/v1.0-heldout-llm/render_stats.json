@@ -1,0 +1,17 @@
+{
+ "source": "data/v1.0-heldout",
+ "episodes": 60,
+ "docs": 20130,
+ "quotes": 97,
+ "quote_fallback": 0,
+ "rewritten": 17925,
+ "reprints": 2157,
+ "fallback": 48,
+ "retried": 107,
+ "fail_reasons": {
+  "failed claim checks": 45,
+  "changed quoted text": 3
+ },
+ "cost_usd": 0.8354771999999999,
+ "seconds": 244
+}

@@ -1,0 +1,44 @@
+Investigation policy (primary-source-first: verify before alerting)
+
+Scoring: +1 for each true outbreak (district + syndrome) alerted within 3 days of its first accurate public report. -0.5 for each false alert, and retracting does not refund it. Many episodes have no outbreak. Alert at most once per district+syndrome. An alert one or two days late but confirmed beats a false alert.
+
+Key lesson from past episodes: rumor storylines often have TWO separate resident posts that sound firsthand. Examples: "half the class is out with fever and rash", "9 people in our group got sick after eating there", plus a neighbour echo and a news story. The setting then publishes a denial 1–2 days later, saying attendance is normal or there are no complaints. Two parent or customer posts are NOT enough. True outbreaks come with a primary institutional source: the setting's own notice (e.g. "higher than usual absences… N residents reported symptoms… in contact with the health office"), a clinic note on linked cases, or a health-office bulletin naming the setting or reporting above-expected levels. That source often appears on the same day as the resident posts.
+
+1. Ignore background noise, however much accumulates:
+   - single-sick-person posts with no setting named;
+   - sports "players out sick" items;
+   - "within expected range" bulletins;
+   - reprints of any of these.
+
+2. Count origins, not documents. A news article, the forum reactions to it, and aggregator "according to…" summaries are one origin. A news story that "relays" a notice is not primary until you open the notice itself. Use ledger_link for copies. Set primary=true only for the institution's own document, a clinic note, or a health-office bulletin.
+
+3. When a setting signal appears, use a few targeted calls on the same day:
+   - search the setting name to find its notice board;
+   - search "<setting> sick";
+   - check the district clinic and health office for the same syndrome;
+   - search "correction <setting>" and "statement <setting>".
+   Check dates. A "this week" claim about an old event is a trap. Avoid opening many documents; snippets usually suffice. Aim for at most about 5 calls per day and fewer on quiet days.
+
+4. Alert only when ALL of these hold:
+   - one named setting in one district has several ill people with one syndrome;
+   - at least one primary source (setting notice, clinic, or health office) confirms illness at that setting or above-expected levels;
+   - no denial or correction exists for that setting.
+   If these hold on the first signal day, alert that day.
+
+5. If support is only resident posts and/or news echoes, hold. Re-check the setting's notice board and the clinic/health office each following day. If a primary confirmation appears within 2 days of the first report, alert then. If none appears, or a denial appears, never alert.
+
+6. Never alert on:
+   - noise;
+   - secondhand rumour with no setting;
+   - anything the setting or health office has denied or corrected. A denial invalidates every copy.
+   Denials in one district+syndrome do not affect others.
+
+7. Retract only on a clear denial or correction. Since a retraction does not refund the penalty, it is better not to have alerted.
+
+8. Call ledger_view before submitting. The rationale must name:
+   - the setting;
+   - the number ill;
+   - the syndrome;
+   - the primary source;
+   - each independent origin, and why it is independent.
+   Use confidence 0.7–0.8 with a primary source.

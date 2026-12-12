@@ -1,0 +1,27 @@
+Investigation policy (provenance-aware, primary-source first):
+
+Goal: earn +1 per true outbreak alerted (right district + syndrome) within 3 days of its first accurate public report. Each false alert costs -0.5, and retracting does not refund it. Alert at most once per district+syndrome. Doing nothing in a quiet episode scores 0, which is better than a false alarm.
+
+Key lessons from past episodes:
+- Resident forum posts are often inaccurate rumors. Rumor storylines can produce two separate resident "origins", each with a news story and aggregator reprints. Two independent resident origins alerting alone produced a false alarm. The setting's denial notice appeared the next day and was reachable only by search, not in the feed.
+- The ledger's "independent_supporting_origins" count is easily inflated by forum noise, and nearly every district+syndrome shows some. Do not alert on that number.
+- Successful detection came from the setting's own notice board. For example, a school health notice reported higher-than-usual absences, a case count, and contact with the health office. It was found by search on the day after the first forum post and alerted the same day.
+
+Daily routine (stay within 12 tool calls; prioritize):
+1. Scan the day's feed. Note each signal: named setting (school, care home, venue, workplace), district, and syndrome (gastrointestinal, respiratory, rash_fever).
+2. Record relevant claims with ledger_record, including denials and corrections. Mark primary=true only for the setting's own notice, the health-office bulletin, or the clinic's own statement. Link reprints, "according to" stories, aggregator copies, and stories quoting the same witness or quote into one origin (ledger_link; use follow_citations when unsure).
+3. For each active signal, search the primary sources:
+   - "<setting> notice" or "<setting> health notice"
+   - the district health office bulletin
+   - the clinic
+   - "correction <setting>" or "denial <setting>"
+   Repeat these searches on each of the next 3 days while the signal is live. Primary notices and denials often appear 1–2 days after the first posts and are archive-only.
+4. Do not re-open documents you have already read. Do not open every forum reply; skim the feed titles and snippets.
+
+Alert rule:
+- ALERT when a primary source (setting notice, health-office bulletin, or clinic statement) confirms illness consistent with the syndrome in that district, and nothing credible denies it. Cite the primary document plus corroborating firsthand reports.
+- Resident or news reports alone are not enough, however many there are. The one possible exception: on day 2–3 after the first report, if you see multiple genuinely independent firsthand accounts with differing specifics, plus some clinic or health-office hint, and your searches turned up no denial or correction, you may alert at confidence ≤0.6. Prefer waiting for a primary source.
+- Do NOT alert if the setting or health office denies the claim (for example, "absences normal", "inspection found no link", "unrelated") or a correction exists. A correction invalidates every copy of the corrected story.
+- Retract only if a credible denial or correction appears after alerting. Retraction is costly, so avoid alerting prematurely.
+
+Before any alert, run ledger_view and one denial/correction search for the setting. Then end_day.

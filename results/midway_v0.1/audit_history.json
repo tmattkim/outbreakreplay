@@ -1,0 +1,16 @@
+{
+ "description": "Label-leakage audit iterations during benchmark construction (metadata-only classifier, leave-one-family-out AUC; chance = 0.5).",
+ "iterations": [
+  {"version": "v0.1-a", "change": "initial generator", "metadata_auc": 0.763, "note": "positive worlds produced ~11.5 storyline docs vs ~6.8 for negatives"},
+  {"version": "v0.1-b", "change": "pad total storyline volume to a label-independent target", "metadata_auc": 0.869, "note": "made it worse: padding shifted source mix (more forum reactions/national pickups in negatives)"},
+  {"version": "v0.1-c", "change": "per-source-type label-independent targets; trimmed distant-outbreak national coverage", "metadata_auc": 0.657, "permutation_p": 0.015, "note": "residual: positive-world documents ~20% longer"},
+  {"version": "v0.1-d", "change": "label-independent length matching with neutral, cue-free filler", "metadata_auc": 0.446, "permutation_p": 0.393, "note": "indistinguishable from chance"}
+ ],
+ "validator_bugs_found": [
+  "aggregator paraphrase of a setting-less clinic claim rendered 'illness at None' (8 docs)",
+  "forum reactions omitted the symptom (11 docs)",
+  "validator did not accept district-specific sources as location evidence (16 docs; validator fix)",
+  "discussion posts about denials/corrections lacked the polarity cue (25 docs)",
+  "national pickups truncated a quotation mid-sentence (3 docs)"
+ ]
+}

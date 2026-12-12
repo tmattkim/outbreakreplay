@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OutbreakReplay — interactive dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Color tokens. Chart colors for sources and systems are hard-coded in the JS tables SRC and SYS; the --src-* variables are not referenced. */
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3f0;
+  --surface-1: #fcfcfb;
+  --surface-2: #f0efec;
+  --hair: #e3e1dc;
+  --grid: #e8e6e1;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #85837d;
+  --accent: #2a78d6;
+  --good: #0ca30c;
+  --good-text: #006300;
+  --critical: #d03b3b;
+  --warning: #fab219;
+  --src-news: #2a78d6; --src-forum: #eb6834; --src-notice: #1baf7a; --src-health_office: #eda100; --src-aggregator: #e87ba4; --src-national: #008300;
+  --obs: #6250d6;
+}
+/* Page shell and shared pieces: sticky header with tabs, episode picker, and reveal toggle; cards, badges, and tags. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+header { position: sticky; top: 0; z-index: 20; background: var(--surface-1); border-bottom: 1px solid var(--hair);
+  display: flex; align-items: center; gap: 18px; padding: 10px 22px; }
+.brand { font-weight: 700; font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; }
+.brand small { font-weight: 500; color: var(--text-secondary); font-size: 13px; margin-left: 6px; }
+.tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 9px; }
+.tabs button { border: 0; background: transparent; padding: 7px 16px; border-radius: 7px; font: inherit; font-weight: 600;
+  color: var(--text-secondary); cursor: pointer; }
+.tabs button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.spacer { flex: 1; }
+select, .pill { font: inherit; }
+select { padding: 6px 10px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface-1); max-width: 380px; }
+.toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+.toggle input { width: 18px; height: 18px; accent-color: #52514e; }
+main { padding: 16px 22px 28px; max-width: 1640px; margin: 0 auto; }
+.tab { display: none; } .tab.on { display: block; }
+.card { background: var(--surface-1); border: 1px solid var(--hair); border-radius: 12px; padding: 14px 16px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.card h3 .sub { font-weight: 500; color: var(--text-secondary); font-size: 13px; margin-left: 6px; }
+.muted { color: var(--text-muted); } .sec { color: var(--text-secondary); }
+.row { display: grid; gap: 14px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  border: 1px solid var(--hair); border-radius: 999px; padding: 1px 8px 1px 6px; background: var(--surface-1); white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 5px; padding: 1px 6px;
+  background: var(--surface-2); color: var(--text-secondary); white-space: nowrap; }
+.tag.alert { background: #fde8e8; color: #9b1c1c; } .tag.retract { background: #e8f0fd; color: #1c4f9b; }
+.tag.ok { background: #e3f5e3; color: var(--good-text); } .tag.bad { background: #fde8e8; color: #9b1c1c; }
+
+/* environment */
+/* .pipeline: the four layer boxes with arrow columns between them. .tiles: four stat tiles in a row (also used on Results). */
+.pipeline { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr; align-items: stretch; margin-bottom: 14px; }
+.layer { background: var(--surface-1); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; position: relative; }
+.layer .num { position: absolute; top: 10px; right: 12px; font-weight: 800; color: var(--hair); font-size: 26px; line-height: 1; }
+.layer h4 { margin: 0 0 2px; font-size: 16px; }
+.layer .what { color: var(--text-secondary); font-size: 13px; margin-bottom: 8px; }
+.layer ul { margin: 0; padding-left: 18px; font-size: 13.5px; } .layer li { margin: 2px 0; }
+.layer .stat { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.layer .stat span { background: var(--surface-2); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; }
+.arrow { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 22px; }
+.hidden-tag { font-size: 11px; font-weight: 700; color: #6b3fa0; background: #efe9f8; border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { background: var(--surface-1); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; }
+.tile .lab { font-size: 13px; color: var(--text-secondary); }
+.tile .val { font-size: 26px; font-weight: 650; letter-spacing: -0.01em; margin: 2px 0; }
+.tile .val small { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+.tile .note { font-size: 12.5px; color: var(--text-muted); }
+
+/* replay */
+.controls { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.controls button { font: inherit; font-weight: 600; border: 1px solid var(--hair); background: var(--surface-1); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.controls button.primary { background: #0b0b0b; color: #fff; border-color: #0b0b0b; min-width: 84px; }
+#daySlider { width: 360px; accent-color: #0b0b0b; }
+.daylabel { font-weight: 700; font-size: 17px; min-width: 170px; }
+.agentpills { display: flex; gap: 6px; flex-wrap: wrap; }
+.agentpills button { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--hair); background: var(--surface-1); border-radius: 999px; padding: 4px 12px; cursor: pointer; color: var(--text-secondary); }
+.agentpills button.on { background: #0b0b0b; color: #fff; border-color: #0b0b0b; }
+/* Three cards side by side. .doc.story (purple edge) and .doc.seen (opened today) are set by renderReplayDay. */
+.replay { display: grid; grid-template-columns: 1fr 1.25fr 1.15fr; gap: 14px; align-items: start; }
+.doclist { display: flex; flex-direction: column; gap: 6px; max-height: 690px; overflow: auto; padding-right: 4px; }
+.doc { border: 1px solid var(--hair); border-radius: 9px; padding: 7px 9px; cursor: pointer; background: var(--surface-1); }
+.doc:hover { border-color: #b9b6ae; }
+.doc .meta { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 2px; flex-wrap: wrap; }
+.doc .t { font-weight: 600; font-size: 14px; }
+.doc.archive { background: var(--surface-0); }
+.doc.story { border-left: 4px solid #6b3fa0; }
+.doc.seen { box-shadow: inset 0 0 0 1px #0b0b0b22; }
+.sectionlabel { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin: 8px 0 2px; }
+.steps { display: flex; flex-direction: column; gap: 5px; }
+.step { display: grid; grid-template-columns: 112px 1fr; gap: 8px; font-size: 13.5px; align-items: baseline; }
+.step .what { overflow: hidden; text-overflow: ellipsis; }
+.step a, .linkish { color: var(--text-primary); text-decoration: underline; text-decoration-color: #c9c6be; cursor: pointer; }
+.hyp { border: 1px solid var(--hair); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+.hyp .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hyp .name { font-weight: 700; }
+/* Score bar for a scripted hypothesis: .fill is the score and .th is the threshold tick. */
+.scorebar { position: relative; height: 10px; background: var(--surface-2); border-radius: 5px; margin: 6px 0 4px; }
+.scorebar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #52514e; border-radius: 5px; }
+.scorebar .th { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text-primary); }
+.barkey { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.chip { font-size: 12px; border: 1px solid var(--hair); border-radius: 7px; padding: 2px 7px; background: var(--surface-1); }
+.chip b { font-weight: 700; }
+.chip.invalid { text-decoration: line-through; color: var(--text-muted); background: var(--surface-0); }
+.rationale { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+.notes { font-size: 12.5px; color: var(--text-secondary); margin-top: 8px; border-top: 1px dashed var(--hair); padding-top: 6px; }
+.timeline { width: 100%; }
+#tl svg text { font-size: 12.5px; }
+.why { margin-top: 12px; font-size: 13.5px; }
+.why .item { border-left: 3px solid var(--hair); padding: 3px 0 3px 9px; margin: 6px 0; }
+
+/* modal */
+#modal { position: fixed; inset: 0; background: rgba(10,10,10,.35); display: none; align-items: center; justify-content: center; z-index: 50; }
+#modal.on { display: flex; }
+#modal .box { background: var(--surface-1); border-radius: 14px; max-width: 760px; width: 92%; padding: 18px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.25); max-height: 82vh; overflow: auto; }
+#modal .box h2 { margin: 6px 0 8px; font-size: 20px; }
+#modal .body { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
+#modal .close { float: right; border: 0; background: var(--surface-2); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.annot { margin-top: 12px; background: #f6f2fb; border: 1px solid #e3d9f2; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+
+/* charts */
+.chart { position: relative; }
+.chart svg text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--text-secondary); }
+.chart svg .lbl { fill: var(--text-primary); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 2px 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend i.sq { width: 10px; height: 10px; border-radius: 3px; }
+.provsum { font-size: 14px; color: var(--text-primary); margin: 2px 0 6px; }
+.howto { font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); background: var(--surface-0); border-radius: 8px; padding: 8px 10px; margin: 0 0 8px; }
+.obskey { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+.obskey .ok { color: var(--good-text); font-weight: 600; } .obskey .bad { color: #9b1c1c; font-weight: 600; }
+/* Floating tooltip created by attachTooltip(). */
+.tooltip { position: absolute; pointer-events: none; background: #0b0b0b; color: #fff; font-size: 12.5px; padding: 6px 9px; border-radius: 7px; white-space: nowrap; z-index: 5; display: none; }
+/* Results table; tr.ours highlights the SCRIPTED provenance agent and the GEPA agent. */
+table.t { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--hair); text-align: right; }
+table.t th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
+table.t td:first-child, table.t th:first-child { text-align: left; }
+table.t tr.ours td { font-weight: 650; background: #f3f7fd; }
+/* JS error banner (filled by window.onerror) and the policy text boxes on the Results tab. */
+#err { display: none; position: fixed; bottom: 8px; left: 8px; background: #fde8e8; color: #9b1c1c; padding: 6px 10px; border-radius: 8px; font-size: 12px; z-index: 99; max-width: 80%; }
+.policy { white-space: pre-wrap; font-size: 12px; line-height: 1.45; max-height: 360px; overflow: auto; background: var(--surface-2, #f4f3ef); padding: 10px 12px; border-radius: 8px; margin: 0; }
+</style>
+</head>
+<body>
+<!-- Error banner, shown by the window.onerror handler below. -->
+<div id="err"></div>
+<!-- Top bar: tab buttons (data-tab), episode picker (filled from data.js), and the Reveal ground truth toggle. -->
+<header>
+  <div class="brand">OutbreakReplay <small>agents for early outbreak detection · CS329Z</small></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="env">1 · Environment</button>
+    <button data-tab="replay">2 · Replay</button>
+    <button data-tab="results">3 · Results</button>
+  </div>
+  <div class="spacer"></div>
+  <select id="epSelect"></select>
+  <label class="toggle"><input type="checkbox" id="reveal"> Reveal ground truth</label>
+</header>
+<!-- One empty section per tab; renderEnv, renderReplay, and renderResults fill them. -->
+<main>
+  <section class="tab" id="tab-env"></section>
+  <section class="tab" id="tab-replay"></section>
+  <section class="tab" id="tab-results"></section>
+</main>
+<!-- Document reader modal, filled by openDoc(). -->
+<div id="modal"><div class="box" id="modalBox"></div></div>
+<!-- Report uncaught JS errors on the page, then load window.DEMO from data.js (written by scripts/export_demo.py). -->
+<script>window.onerror = function (m, s, l, c) { const e = document.getElementById('err'); e.style.display = 'block'; e.textContent = 'JS error: ' + m + ' (line ' + l + ')'; };</script>
+<script src="data.js"></script>
+<script>
+// OutbreakReplay dashboard. All page logic is in this script, and it runs offline.
+//
+// Data: data.js (written by scripts/export_demo.py) sets window.DEMO, aliased D below.
+//   D.episodes    showcase episodes. Each has docs ({id, day, src, type, title, body, cites, feed}),
+//                 ann (hidden annotations keyed by doc id: claims with polarity, accuracy, and origin
+//                 observation, plus copy_of, corrects, and a storyline flag), truth (events, distractors,
+//                 the storyline's district and syndrome, and its daily background visits), graph (the
+//                 storyline's provenance graph), and systems (per system: actions, tool trace, daily
+//                 snapshots, threshold, and for LLM agents day_logs).
+//   D.results     results.systems[name] holds metrics on test, the held-out set (heldout_test), and the
+//                 rewrite set (heldout_llm_test), with bootstrap CIs.
+//   D.curves      operating curve points keyed by system name plus a set suffix: '' is test,
+//                 '@heldout' the held-out set, '@heldout_llm' the rewrite set, '@fresh' fresh seeds.
+//   D.strict_val  each system's point at <= 0.1 false alerts per 100 district days, using the threshold
+//                 or confidence cutoff chosen on validation.
+//   D.robust      robustness sweep: a list of settings per axis (copies, cite_prob, channel_prob, noise).
+//   D.gepa        GEPA candidates with validation results, and the seed and best policy texts.
+//   D.errors      false alert counts grouped by what they rested on (background or decoy storyline).
+//   D.audit, D.benchmark  audit results and benchmark counts for the Environment tab.
+//
+// Tabs: Environment (renderEnv, with epicurve and provGraph), Replay (renderReplay builds the controls,
+// and renderReplayDay redraws the documents, renderInvestigation, renderTimeline, and renderWhy for one
+// day), and Results (renderResults, with curveChart, lineChart, and groupedBars).
+//
+// State: one global state object. Event handlers change it and call render() (whole tab) or a narrower
+// redraw; writeHash() mirrors it into the URL hash so a view can be bookmarked, and readHash() restores it.
+// HTML is built as strings and set with innerHTML. Charts are SVG strings built by hand, with data-tip
+// attributes for hover tooltips.
+"use strict";
+const D = window.DEMO;
+// Color and label for each source type; keys match doc.type in data.js.
+const SRC = {
+  news: { c: '#2a78d6', label: 'Local news' }, forum: { c: '#eb6834', label: 'Community forum' },
+  notice: { c: '#1baf7a', label: 'Notice board' }, health_office: { c: '#eda100', label: 'Health office' },
+  aggregator: { c: '#e87ba4', label: 'Aggregator' }, national: { c: '#008300', label: 'National news' },
+};
+// Color, long label, and short label for each system, keyed by the names used in data.js. The
+// provenance(-x) entries are ablations of the SCRIPTED provenance agent; llm_* are the LLM agents, and
+// llm_provenance_gepa is the GEPA agent. A few ablation and LLM colors repeat, but no chart shows both groups.
+const SYS = {
+  provenance: { c: '#2a78d6', label: 'SCRIPTED provenance agent (fixed rules, no LLM)', short: 'SCRIPTED provenance' },
+  pipeline: { c: '#eb6834', label: 'Extract–dedup–anomaly pipeline', short: 'Pipeline' },
+  fixed_workflow: { c: '#1baf7a', label: 'Fixed retrieve–verify workflow', short: 'Fixed workflow' },
+  keyword_count: { c: '#eda100', label: 'Keyword count', short: 'Keyword count' },
+  'provenance(-adaptive)': { c: '#e87ba4', label: '− adaptive search', short: '− adaptive search' },
+  'provenance(-provenance)': { c: '#008300', label: '− provenance memory', short: '− provenance memory' },
+  'provenance(-corrections)': { c: '#6250d6', label: '− corrections/denials', short: '− corrections' },
+  llm_react: { c: '#e34948', label: 'LLM ReAct agent', short: 'LLM ReAct' },
+  llm_provenance: { c: '#6250d6', label: 'LLM + claim ledger, handwritten policy', short: 'LLM + ledger' },
+  llm_provenance_gepa: { c: '#008300', label: 'LLM + claim ledger, GEPA-optimized policy (proposed)', short: 'LLM + ledger + GEPA' },
+  llm_fixed: { c: '#e87ba4', label: 'LLM fixed workflow (screen, fixed search, verify)', short: 'LLM fixed workflow' },
+};
+// MAIN: the four scripted systems, in the order used for Replay rows, the operating curve and false alert charts, and the table. ABL is not used below.
+const MAIN = ['provenance', 'pipeline', 'fixed_workflow', 'keyword_count'];
+const ABL = ['provenance', 'provenance(-adaptive)', 'provenance(-provenance)', 'provenance(-corrections)'];
+// Syndrome display names, and weekday and month names for dateOf().
+const SYN = { gastrointestinal: 'gastrointestinal', respiratory: 'respiratory', rash_fever: 'fever & rash' };
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// UI state. ep indexes D.episodes; day counts from 0 within the episode; agent is the system shown in the
+// Replay investigation card; reveal shows hidden truth; playing holds the autoplay interval id (null when
+// stopped). readHash() may also set openDoc, a document id to open after the first render.
+const state = { tab: 'env', ep: 0, day: 0, agent: 'provenance', reveal: false, playing: null };
+
+// Small helpers. tidy() drops the empty ": " left before a semicolon in scripted rationales; esc() escapes
+// text for innerHTML and attribute values; fmt() prints a number with d decimals, or a dash if missing.
+const tidy = s => String(s == null ? '' : s).replace(/: ;/g, ';').replace(/\(s\): ;/g, '(s);');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (x, d = 2) => (x == null || isNaN(x)) ? '—' : Number(x).toFixed(d);
+// E() is the selected episode; docById() uses the _docs index built below; dname() maps a district id such as D0 to its generated name.
+const E = () => D.episodes[state.ep];
+const docById = id => E()._docs[id];
+const dname = id => { const d = E().directory.districts.find(x => x.id === id); return d ? d.name : id; };
+// Calendar label for an episode day, counted from the episode's start_date (day 0 of F17-loud is "Wed Apr 28").
+function dateOf(day) { const d = new Date(E().start_date + 'T00:00:00'); d.setDate(d.getDate() + day); return `${WD[d.getDay()]} ${MO[d.getMonth()]} ${d.getDate()}`; }
+// srcBadge(): pill with a colored dot for a source type. sysLabel(): a system's long label, or its raw name if SYS lacks it.
+function srcBadge(type) { const s = SRC[type] || { c: '#999', label: type }; return `<span class="badge"><span class="dot" style="background:${s.c}"></span>${esc(s.label)}</span>`; }
+function sysLabel(n) { return (SYS[n] || { label: n }).label; }
+
+// Build a lookup from doc id to document (ep._docs) for each episode, once at load.
+D.episodes.forEach(ep => { ep._docs = {}; ep.docs.forEach(d => ep._docs[d.id] = d); });
+
+// ---------------- hash routing ----------------
+// Restore state from the URL hash, e.g. #tab=replay&ep=1&day=5&agent=provenance&reveal=1. ep is clamped
+// to a valid index; day is not clamped here. doc, if present, is opened once after the first render.
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get('tab')) state.tab = p.get('tab');
+  if (p.get('ep')) state.ep = Math.max(0, Math.min(D.episodes.length - 1, +p.get('ep')));
+  if (p.get('day')) state.day = +p.get('day');
+  if (p.get('agent')) state.agent = p.get('agent');
+  if (p.get('reveal')) state.reveal = p.get('reveal') === '1';
+  state.openDoc = p.get('doc');
+}
+// Write state back to the hash. replaceState avoids a history entry per change. doc is not written.
+function writeHash() {
+  const p = new URLSearchParams({ tab: state.tab, ep: state.ep, day: state.day, agent: state.agent, reveal: state.reveal ? 1 : 0 });
+  history.replaceState(null, '', '#' + p.toString());
+}
+
+// ---------------- modal ----------------
+// Open the reader modal for one document: source, day, feed or archive status, full text, and links to the
+// documents it cites. With Reveal on, also show the hidden annotation: template kind, storyline id, copy and
+// correction links, and per claim its polarity, hearsay flag, accuracy, origin observation, and witness.
+function openDoc(id) {
+  const d = docById(id); if (!d) return;
+  const a = E().ann[id];
+  let ann = '';
+  if (state.reveal && a) {
+    const claims = a.claims.map(c => `${c.pol}${c.hearsay ? ' (hearsay)' : ''} · ${c.acc ? 'accurate' : '<b>false/stale</b>'} · origin observation ${esc(c.obs || '—')}${c.witness ? ' · witness ' + esc(c.witness) : ''}`).join('<br>');
+    ann = `<div class="annot"><b>Hidden annotation</b> (never visible to agents)<br>template: ${esc(a.kind)} · about: ${esc(a.about || '—')}${a.copy_of ? ' · <b>copy of</b> <span class="linkish" onclick="openDoc(\'' + a.copy_of + '\')">' + a.copy_of + '</span>' : ''}${a.corrects ? ' · corrects ' + a.corrects : ''}<br>${claims || 'no claims'}</div>`;
+  }
+  const cites = d.cites.length ? `<div class="sec" style="margin-top:10px;font-size:13px">Cites: ${d.cites.map(c => `<span class="linkish" onclick="openDoc('${c}')">${c}</span>`).join(', ')}</div>` : '';
+  document.getElementById('modalBox').innerHTML = `<button class="close" onclick="closeModal()">Close</button>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${srcBadge(d.type)}<span class="sec">${esc(d.src)}</span><span class="muted">· day ${d.day} (${dateOf(d.day)}) · ${d.id} · ${d.feed ? 'in feed' : 'archive only'}</span></div>
+    <h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${cites}${ann}`;
+  document.getElementById('modal').classList.add('on');
+}
+// Close the modal. The listener below closes it only on clicks on the dark backdrop (e.target is #modal, not the box).
+function closeModal() { document.getElementById('modal').classList.remove('on'); }
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+// ---------------- chart helpers ----------------
+// Opening svg tag. The viewBox fixes the drawing units (w by h), and the chart scales to its container width.
+function svgEl(w, h) { return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;overflow:visible">`; }
+// Axis ticks from 0 with a step of 1, 2, 2.5, 5, or 10 times a power of ten, chosen so there are at most
+// n intervals. The last tick is the first one at or above max, and callers use it as the axis top.
+function niceTicks(max, n = 5) {
+  const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || mag * 10;
+  const out = []; let v = 0; for (; v < max - 1e-9; v += step) out.push(+v.toFixed(6)); out.push(+v.toFixed(6)); return out;
+}
+// Hover tooltips: each element in container with a data-tip attribute shows that HTML in a floating div
+// that follows the mouse (positioned relative to container). The svgW argument is unused.
+function attachTooltip(container, svgW) {
+  const tip = document.createElement('div'); tip.className = 'tooltip'; container.appendChild(tip);
+  container.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mouseenter', () => { tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; });
+    el.addEventListener('mousemove', ev => { const r = container.getBoundingClientRect(); tip.style.left = (ev.clientX - r.left + 12) + 'px'; tip.style.top = (ev.clientY - r.top - 10) + 'px'; });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+// Operating-curve chart: best timely recall achievable at a false-alert rate <= x (Pareto frontier of a threshold sweep).
+// keys are system names and suffix picks the set ('' for test, '@heldout_llm' for the rewrite set). Each
+// D.curves entry lists sweep points {threshold, timely_recall, fa_per_100dd}. Sorting by false alert rate
+// and keeping only points where recall strictly rises gives the frontier, drawn as a step line from (0, 0);
+// points past xmax are dropped and the last step runs to xmax. LLM agents are dashed, and their threshold
+// is a confidence cutoff label. opts.refs adds vertical reference lines (the 0.1 and 1.0 budgets).
+function curveChart(el, keys, suffix, opts = {}) {
+  const W = opts.w || 620, H = opts.h || 300, m = { l: 48, r: 150, t: 12, b: 44 };
+  const xmax = opts.xmax || 2.0, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = v => m.l + Math.min(v, xmax) / xmax * pw, Y = v => m.t + (1 - v) * ph;
+  let s = svgEl(W, H);
+  niceTicks(xmax, 4).forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${m.t + ph}" stroke="var(--grid)"/><text x="${X(t)}" y="${m.t + ph + 16}" text-anchor="middle">${t}</text>`; });
+  [0, .25, .5, .75, 1].forEach(t => { s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${t.toFixed(2)}</text>`; });
+  (opts.refs || []).forEach(r => { s += `<line x1="${X(r.x)}" x2="${X(r.x)}" y1="${m.t}" y2="${m.t + ph}" stroke="#9a978f" stroke-width="1"/><text x="${X(r.x) + 4}" y="${m.t + ph - 8}" style="font-size:11px;paint-order:stroke;stroke:var(--surface-1);stroke-width:4px">${r.label}</text>`; });
+  s += `<text x="${m.l + pw / 2}" y="${H - 6}" text-anchor="middle">false alerts per 100 district days →</text>`;
+  s += `<text transform="translate(12 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">timely recall (≤3 days)</text>`;
+  // One frontier per system; record where each line ends for the labels on the right.
+  const ends = [];
+  keys.forEach(k => {
+    const pts = (D.curves[k + suffix] || []).map(p => ({ x: p.fa_per_100dd, y: p.timely_recall, th: p.threshold })).sort((a, b) => a.x - b.x || b.y - a.y);
+    if (!pts.length) return;
+    let best = 0; const front = [];
+    pts.forEach(p => { if (p.x > xmax) return; if (p.y > best) { best = p.y; front.push(p); } });
+    if (!front.length) return;
+    let path = `M${X(0)},${Y(0)} L${X(front[0].x)},${Y(0)}`;
+    front.forEach((p, i) => { path += ` L${X(p.x)},${Y(p.y)}`; const nx = i + 1 < front.length ? front[i + 1].x : xmax; path += ` L${X(nx)},${Y(p.y)}`; });
+    const c = SYS[k].c;
+    s += `<path d="${path}" fill="none" stroke="${c}" stroke-width="${k === 'provenance' ? 2.5 : 2}"${k.startsWith('llm') ? ' stroke-dasharray="6 4"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    front.forEach(p => { s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="${c}" stroke="var(--surface-1)" stroke-width="2"/>`;
+      s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="10" fill="transparent" data-tip="<b>${esc(SYS[k].short)}</b><br>${k.startsWith('llm') ? '' : 'threshold '}${p.th}<br>timely recall ${fmt(p.y)}<br>false alerts/100 dd ${fmt(p.x)}"/>`; });
+    ends.push({ k, y: Y(front[front.length - 1].y), c });
+  });
+  // End labels, sorted top to bottom and pushed down to keep at least 16 units apart, each with a leader line to its curve.
+  ends.sort((a, b) => a.y - b.y); let last = -1e9;
+  ends.forEach(e => { const ly = Math.max(e.y, last + 16); last = ly;
+    s += `<line x1="${X(xmax)}" x2="${X(xmax) + 10}" y1="${e.y}" y2="${ly}" stroke="${e.c}" stroke-width="1.5"/><text class="lbl" x="${X(xmax) + 13}" y="${ly + 4}">${esc(SYS[e.k].short)}</text>`; });
+  s += '</svg>';
+  el.innerHTML = `<div class="legend">${keys.map(k => `<span><i style="background:${SYS[k].c}"></i>${esc(SYS[k].short)}</span>`).join('')}</div><div class="chart">${s}</div>`;
+  attachTooltip(el.querySelector('.chart'));
+}
+
+// grouped columns: categories x series
+// cats are the x groups and keys the systems (one bar each, colored from SYS); valueFn(cat, key) gives the
+// bar height. The y axis tops out at the last niceTicks value. Each bar has a value label (also for 0) and a
+// transparent full height rect that carries its tooltip. The tooltip wording assumes false alert counts,
+// which is this chart's only use.
+function groupedBars(el, cats, keys, valueFn, opts = {}) {
+  const W = opts.w || 620, H = opts.h || 270, m = { l: 40, r: 10, t: 18, b: 40 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const vmax = Math.max(1, ...cats.flatMap(c => keys.map(k => valueFn(c, k) || 0)));
+  const ticks = niceTicks(vmax, 4), top = ticks[ticks.length - 1];
+  const Y = v => m.t + (1 - v / top) * ph;
+  const gw = pw / cats.length, bw = Math.min(22, (gw - 26) / keys.length - 2);
+  let s = svgEl(W, H);
+  ticks.forEach(t => { s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`; });
+  cats.forEach((c, ci) => {
+    const gx = m.l + ci * gw + (gw - keys.length * (bw + 2)) / 2;
+    keys.forEach((k, ki) => {
+      const v = valueFn(c, k) || 0, x = gx + ki * (bw + 2), y = Y(v), hgt = m.t + ph - y;
+      if (hgt > 0) { const r = Math.min(4, hgt); s += `<path d="M${x},${m.t + ph} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + bw - r},${y} Q${x + bw},${y} ${x + bw},${y + r} L${x + bw},${m.t + ph} Z" fill="${SYS[k].c}"/>`; }
+      s += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" class="lbl" style="font-size:11px">${v}</text>`;
+      s += `<rect x="${x - 1}" y="${m.t}" width="${bw + 2}" height="${ph}" fill="transparent" data-tip="<b>${esc(SYS[k].short)}</b><br>${esc(opts.catLabel ? opts.catLabel(c) : c)}: ${v} false alert(s)"/>`;
+    });
+    s += `<text x="${m.l + ci * gw + gw / 2}" y="${m.t + ph + 18}" text-anchor="middle" class="lbl">${esc(opts.catLabel ? opts.catLabel(c) : c)}</text>`;
+  });
+  s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="#b9b6ae"/></svg>`;
+  el.innerHTML = `<div class="legend">${keys.map(k => `<span><i class="sq" style="background:${SYS[k].c}"></i>${esc(SYS[k].short)}</span>`).join('')}</div><div class="chart">${s}</div>`;
+  attachTooltip(el.querySelector('.chart'));
+}
+
+// epicurve: stacked columns of background visits + outbreak cases for the storyline district/syndrome
+// Gray bars: ep.truth.background, daily clinic visits for the storyline's district and syndrome. Purple
+// bars stacked on top: cases_by_day of the first true event. The shaded band is the timely window, from the
+// first public signal day through 3 days later. A negative episode has no event, so the chart marks the
+// first distractor's start day instead.
+function epicurve(el, ep) {
+  const W = 640, H = 230, m = { l: 40, r: 12, t: 26, b: 34 };
+  const n = ep.n_days, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const bg = ep.truth.background || [], ev = ep.truth.events[0];
+  const cases = ev ? ev.cases_by_day : new Array(n).fill(0);
+  const tot = bg.map((b, i) => b + (cases[i] || 0));
+  const ticks = niceTicks(Math.max(...tot, 1), 4), top = ticks[ticks.length - 1];
+  const Y = v => m.t + (1 - v / top) * ph, cw = pw / n, bw = Math.min(24, cw - 8);
+  let s = svgEl(W, H);
+  ticks.forEach(t => { s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`; });
+  // Vertical marker line with a label at a day; dy moves the second label down so the two do not overlap.
+  const markDay = (day, label, dy) => { if (day == null) return; const x = m.l + day * cw + cw / 2; s += `<line x1="${x}" x2="${x}" y1="${m.t - 4}" y2="${m.t + ph}" stroke="#52514e" stroke-dasharray="0" stroke-width="1"/><text x="${x + 4}" y="${m.t - 8 + dy}" class="lbl" style="font-size:11.5px">${label}</text>`; };
+  if (ev && ev.first_signal_day != null) {
+    const x0 = m.l + ev.first_signal_day * cw, x1 = m.l + Math.min(n, ev.first_signal_day + 4) * cw;
+    s += `<rect x="${x0}" y="${m.t}" width="${x1 - x0}" height="${ph}" fill="#2a78d6" opacity="0.07"/>`;
+  }
+  // Per day: background bar, case bar on top (rounded, with a 2 px gap), hover target, and day number.
+  for (let i = 0; i < n; i++) {
+    const x = m.l + i * cw + (cw - bw) / 2, yb = Y(bg[i] || 0), yt = Y(tot[i]);
+    s += `<rect x="${x}" y="${yb}" width="${bw}" height="${m.t + ph - yb}" fill="#c9c6be"/>`;
+    if (cases[i] > 0) { const h = yb - yt - 2; if (h > 0) s += `<path d="M${x},${yb - 2} L${x},${yt + Math.min(4, h)} Q${x},${yt} ${x + 4},${yt} L${x + bw - 4},${yt} Q${x + bw},${yt} ${x + bw},${yt + Math.min(4, h)} L${x + bw},${yb - 2} Z" fill="var(--obs)"/>`; }
+    s += `<rect x="${m.l + i * cw}" y="${m.t}" width="${cw}" height="${ph}" fill="transparent" data-tip="day ${i} (${dateOf(i)})<br>background visits ${bg[i] || 0}<br>outbreak cases ${cases[i] || 0}"/>`;
+    s += `<text x="${m.l + i * cw + cw / 2}" y="${m.t + ph + 15}" text-anchor="middle">${i}</text>`;
+  }
+  if (ev) { markDay(ev.onset_day, 'onset', 0); markDay(ev.first_signal_day, 'first public signal', 12); }
+  else { const x = ep.truth.distractors[0]; markDay(x.day, `${x.kind} begins`, 0); }
+  s += `<text x="${m.l + pw / 2}" y="${H - 4}" text-anchor="middle">day</text></svg>`;
+  const leg = `<div class="legend"><span><i class="sq" style="background:#c9c6be"></i>background clinic visits (${esc(SYN[ep.truth.storyline.syndrome])}, ${esc(dname(ep.truth.storyline.district))})</span>${ev ? '<span><i class="sq" style="background:var(--obs)"></i>true outbreak cases</span><span><i class="sq" style="background:#2a78d633"></i>3-day timely window</span>' : '<span class="muted">no outbreak in this world</span>'}</div>`;
+  el.innerHTML = leg + `<div class="chart">${s}</div>`;
+  attachTooltip(el.querySelector('.chart'));
+}
+
+// provenance graph: x = publication day, lanes = hidden observations + source types
+// Data: ep.graph from export_demo.py. docs are the storyline documents that carry claims, obs the hidden
+// observations they trace to, and edges {from, to, rel} with rel = origin (original document to its
+// observation), copy, cites, or corrects. The x range is trimmed to the days with nodes, plus one day on
+// each side. Rows (lanes): hidden observations on top, then one lane per source type. Nodes sharing a lane
+// and day sit in a grid of 3 per row, and each lane is as tall as its busiest day needs. Origin edges are
+// straight; the rest are arcs that bow upward more as the two nodes get farther apart. Below the chart, a
+// key lists each observation in plain words.
+function provGraph(el, ep) {
+  const g = ep.graph, nAll = ep.n_days;
+  const days = g.docs.map(d => d.day).concat(g.obs.map(o => o.day));
+  const d0 = Math.max(0, Math.min(...days) - 1), d1 = Math.min(nAll - 1, Math.max(...days) + 1), n = d1 - d0 + 1;
+  const lanes = ['obs', 'forum', 'notice', 'news', 'health_office', 'aggregator', 'national'];
+  const laneLabel = { obs: 'hidden observations', forum: 'forum', notice: 'notice boards', news: 'local news', health_office: 'health office', aggregator: 'aggregators', national: 'national' };
+  const W = 900, m = { l: 118, r: 14, t: 18, b: 30 };
+  const cw = (W - m.l - m.r) / n;
+  // Group nodes by lane and day offset (key "lane|dayIndex"), then size the lanes and place each node.
+  const cells = {};
+  const nodes = [];
+  g.obs.forEach(o => nodes.push({ id: o.id, kind: 'obs', day: o.day, lane: 'obs', o }));
+  g.docs.forEach(d => nodes.push({ id: d.id, kind: 'doc', day: d.day, lane: d.type, d }));
+  nodes.forEach(nd => { const k = nd.lane + '|' + (nd.day - d0); (cells[k] = cells[k] || []).push(nd); });
+  const laneH = {}; lanes.forEach(l => { let mx = 1; for (let dday = 0; dday < n; dday++) mx = Math.max(mx, Math.ceil(((cells[l + '|' + dday] || []).length) / 3)); laneH[l] = 22 + mx * 17; });
+  const laneY = {}; let yy = m.t; lanes.forEach(l => { laneY[l] = yy; yy += laneH[l]; });
+  const H = yy + m.b;
+  const pos = {};
+  // Column i % 3 and row floor(i / 3) within the cell; observation diamonds get wider spacing.
+  Object.entries(cells).forEach(([k, arr]) => { const [l, dday] = k.split('|'); arr.forEach((nd, i) => {
+    const col = i % 3, row = Math.floor(i / 3), gap = l === 'obs' ? 30 : 17;
+    pos[nd.id] = { x: m.l + (+dday) * cw + cw / 2 + (col - 1) * gap - (l === 'obs' ? 8 : 0), y: laneY[l] + 18 + row * 17 }; }); });
+  // Number of documents per source lane, shown in the lane label.
+  const laneN = {}; g.docs.forEach(d => { laneN[d.type] = (laneN[d.type] || 0) + 1; });
+  // Arrowhead markers: gray for copy and cites edges, red for corrects edges.
+  let s = svgEl(W, H) + `<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#85837d"/></marker><marker id="ahr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d03b3b"/></marker></defs>`;
+  lanes.forEach((l, i) => { s += `<rect x="${m.l}" y="${laneY[l]}" width="${W - m.l - m.r}" height="${laneH[l]}" fill="${i % 2 ? 'transparent' : 'var(--surface-0)'}"/>`;
+    s += `<text x="${m.l - 8}" y="${laneY[l] + laneH[l] / 2 + 4}" text-anchor="end" class="${l === 'obs' ? 'lbl' : ''}" style="${l === 'obs' ? 'fill:#6b3fa0' : ''}">${laneLabel[l]}${l !== 'obs' && laneN[l] ? ' (' + laneN[l] + ')' : ''}</text>`; });
+  for (let dday = 0; dday <= n; dday++) s += `<line x1="${m.l + dday * cw}" x2="${m.l + dday * cw}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/>`;
+  for (let dday = 0; dday < n; dday++) s += `<text x="${m.l + dday * cw + cw / 2}" y="${H - m.b + 16}" text-anchor="middle">day ${dday + d0}</text>`;
+  const style = { origin: 'stroke="#6b3fa0" stroke-width="1.6"', copy: 'stroke="#a8a59d" stroke-width="1.2" stroke-dasharray="4 3"', cites: 'stroke="#85837d" stroke-width="1.2" stroke-dasharray="1.5 2.5"', corrects: 'stroke="#d03b3b" stroke-width="2"' };
+  // Edges are drawn before nodes so nodes sit on top. data-rest keeps each edge's resting opacity (copy and cites edges are fainter) for the hover reset.
+  g.edges.forEach((e, i) => { const a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
+    const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 14 - Math.abs(a.x - b.x) * 0.08;
+    const dpath = e.rel === 'origin' ? `M${a.x},${a.y} L${b.x},${b.y + 8}` : `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
+    s += `<path class="edge" data-a="${e.from}" data-b="${e.to}" d="${dpath}" fill="none" ${style[e.rel]} ${e.rel === 'origin' ? '' : `marker-end="url(#${e.rel === 'corrects' ? 'ahr' : 'ah'})"`} opacity="${e.rel === 'copy' || e.rel === 'cites' ? 0.45 : 0.95}" data-rest="${e.rel === 'copy' || e.rel === 'cites' ? 0.45 : 0.95}"/>`; });
+  // Observations are diamonds, green if accurate and red if false or stale. Documents are circles in their
+  // source color: filled for originals, hollow and smaller for copies. Clicking a document opens it.
+  nodes.forEach(nd => { const p = pos[nd.id];
+    if (nd.kind === 'obs') { const o = nd.o, r = 7, col = o.accurate ? 'var(--good)' : 'var(--critical)';
+      s += `<path d="M${p.x},${p.y - r} L${p.x + r},${p.y} L${p.x},${p.y + r} L${p.x - r},${p.y} Z" fill="${col}" stroke="var(--surface-1)" stroke-width="2" data-node="${nd.id}" data-tip="<b>hidden observation ${o.id}</b><br>${esc(o.channel)}: ${esc(o.witness || '')}<br>${o.accurate ? 'accurate' : (o.stale ? 'stale (old event)' : 'FALSE')}${o.count != null ? ' · count ' + o.count : ''}"/>`;
+      s += `<text x="${p.x}" y="${p.y - 10}" text-anchor="middle" style="font-size:10.5px;fill:${o.accurate ? 'var(--good-text)' : '#9b1c1c'};font-weight:700">${o.id} ${o.accurate ? '✓' : '✗'}</text>`;
+    } else { const d = nd.d, r = d.copy ? 4.5 : 7.5;
+      s += `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${d.copy ? 'var(--surface-1)' : SRC[d.type].c}" stroke="${SRC[d.type].c}" stroke-width="${d.copy ? 2 : 2}" data-node="${nd.id}" style="cursor:pointer" onclick="openDoc('${d.id}')" data-tip="<b>${esc(d.title)}</b><br>${esc(d.src)} · day ${d.day}<br>${d.copy ? 'copy / reprint' : 'original'}${d.pol && d.pol !== 'assert' ? ' · ' + d.pol : ''}${d.feed ? '' : ' · archive only'}"/>`; }
+  });
+  s += '</svg>';
+  // Summary line and the observation key: who reported what, and whether it was true, false, or stale.
+  const nOrig = g.docs.filter(d => !d.copy).length, nFalse = g.obs.filter(o => !o.accurate).length;
+  const via = o => o.channel === 'reporter' ? ', via a reporter' : '';
+  const isSetting = o => o.channel === 'setting' || o.role === 'setting';
+  const who = o => isSetting(o) ? `${esc(o.setting || 'The setting')} (${esc(o.witness || 'management')}${via(o)})`
+    : o.channel === 'health_office' ? esc(o.witness || 'The health office')
+    : `${esc(o.witness || 'Someone')} (${esc(o.role || o.channel)}${via(o)})`;
+  const what = o => o.stance === 'denial' ? 'denies any illness'
+    : `reports ${o.count ? o.count + ' sick' : 'illness'}${o.setting && !isSetting(o) ? ' at ' + esc(o.setting) : ''}`;
+  const truth = o => o.accurate ? '<span class="ok">✓ true</span>' : `<span class="bad">✗ ${o.stale ? 'stale (old cases reported as new)' : 'false'}</span>`;
+  const key = g.obs.slice().sort((a, b) => a.day - b.day || a.id.localeCompare(b.id))
+    .map(o => `<li><b>${o.id}</b> · day ${o.day} · ${who(o)} ${what(o)}: ${truth(o)}</li>`).join('');
+  el.innerHTML = `<div class="provsum"><b>${g.docs.length}</b> storyline documents &rarr; <b>${nOrig}</b> originals &rarr; <b>${g.obs.length}</b> underlying observations (${nFalse} false)</div>
+  <div class="howto"><b>How to read.</b> Time runs left to right. The top row is what people actually saw, hidden from agents (✓ true, ✗ false). Each row below is a type of source: filled circles are original documents, hollow circles are copies, reprints, or reactions. Follow a solid purple line up from an original to the observation its claim comes from; dashed lines run from a copy to what it copies. Originals with no purple line, such as health-office reminders, give general advice rather than report a case. However many documents sit on one observation, they are one piece of evidence. Hover a circle to light up its links; click it to read the document.</div>
+  <div class="legend"><span><span class="dot" style="background:#6b3fa0;border-radius:2px;transform:rotate(45deg)"></span>observation (hidden)</span><span><span class="dot" style="background:#52514e"></span>original document</span><span><span class="dot" style="border:2px solid #52514e;width:9px;height:9px"></span>copy, reprint, or reaction</span><span><i style="background:#6b3fa0"></i>comes from (document → observation)</span><span><i style="background:repeating-linear-gradient(90deg,#a8a59d 0 4px,transparent 4px 7px)"></i>copy of</span><span><i style="background:repeating-linear-gradient(90deg,#85837d 0 2px,transparent 2px 4px)"></i>cites</span><span><i style="background:#d03b3b"></i>corrects</span></div><div class="chart">${s}</div>
+  <ul class="obskey">${key}</ul>`;
+  // Hovering a node brightens edges that start or end at it (data-a or data-b) and dims the rest; leaving restores data-rest.
+  const chart = el.querySelector('.chart');
+  attachTooltip(chart);
+  chart.querySelectorAll('[data-node]').forEach(nodeEl => {
+    nodeEl.addEventListener('mouseenter', () => { const id = nodeEl.getAttribute('data-node'); chart.querySelectorAll('.edge').forEach(e => { const on = e.dataset.a === id || e.dataset.b === id; e.setAttribute('opacity', on ? 1 : 0.12); }); });
+    nodeEl.addEventListener('mouseleave', () => chart.querySelectorAll('.edge').forEach(e => e.setAttribute('opacity', e.dataset.rest)));
+  });
+}
+
+// ---------------- ENVIRONMENT TAB ----------------
+// Environment tab: a diagram of the four layers of the generator and environment, four audit tiles
+// (D.audit and D.benchmark), and the selected episode's hidden world: a short truth summary, the
+// epicurve, and the storyline provenance graph. The layer text is fixed; only the counts come from data.js.
+function renderEnv() {
+  const ep = E(), B = D.benchmark, A = D.audit || {}, st = ep.truth.storyline;
+  const perm = A.permutation || {}, ll = A.label_leakage || {}, tl = A.temporal || {}, fc = A.factual || {};
+  const overlap = B.fresh_name_overlap ? `${B.fresh_name_overlap[0]} / ${B.fresh_name_overlap[1]}` : '—';
+  const nStory = ep.graph.docs.length, nOrig = ep.graph.docs.filter(d => !d.copy).length;
+  // Summary of the hidden truth: the outbreak if there is one, otherwise the first distractor.
+  const ev = ep.truth.events[0], x = ep.truth.distractors[0];
+  const what = ev ? `True outbreak: <b>${esc(SYN[ev.syndrome])}</b> at <b>${esc(ev.setting)}</b> (${esc(dname(ev.district))}), onset day ${ev.onset_day}, ${ev.cases_by_day.reduce((a, b) => a + b, 0)} cases; first public signal day ${ev.first_signal_day}.`
+    : `No outbreak. Distractor: <b>${esc(x.kind)}</b> about ${esc(SYN[x.syndrome])}${x.setting ? ' at <b>' + esc(x.setting) + '</b>' : ''} in ${esc(dname(x.district))}, starting day ${x.day}.`;
+  document.getElementById('tab-env').innerHTML = `
+  <div class="pipeline">
+    <div class="layer"><div class="num">1</div><h4>World <span class="hidden-tag">hidden</span></h4><div class="what">Seeded fictional region; the ground truth.</div>
+      <ul><li>3 districts × 14 daily rounds</li><li>Background illness per district × syndrome</li><li>One true outbreak <i>or</i> a distractor: rumor, misdated report, seasonal rise, distant outbreak</li><li>Procedurally generated names: no real places</li></ul>
+      <div class="stat"><span>${B.n_families} families</span><span>× ${B.n_variants} variants</span><span>= ${B.n_episodes} episodes</span></div></div>
+    <div class="arrow">→</div>
+    <div class="layer"><div class="num">2</div><h4>Reporting process <span class="hidden-tag">hidden</span></h4><div class="what">Who observed what, when, and who repeated it.</div>
+      <ul><li>Observations → claims → documents</li><li>Delays, partial counts, false &amp; stale reports</li><li>Reprints, uncited copies, "I heard" replies</li><li>Corrections &amp; denials; feed vs archive-only</li><li>Same world replayed: quiet · loud · uncited · sparse · noisy</li></ul>
+      <div class="stat"><span>attention &amp; length matched</span></div></div>
+    <div class="arrow">→</div>
+    <div class="layer"><div class="num">3</div><h4>Rendering</h4><div class="what">Text written only from each source's assigned claims.</div>
+      <ul><li>Template renderer (LLM renderer next)</li><li>Accurate and false claims use identical templates</li><li>Validator checks every document against its claim record</li></ul>
+      <div class="stat"><span>${(fc.docs_all_pass || 0).toLocaleString()} / ${(fc.docs || 0).toLocaleString()} docs pass</span><span>~${Math.round(B.docs_per_episode)} docs / episode</span></div></div>
+    <div class="arrow">→</div>
+    <div class="layer"><div class="num">4</div><h4>Time-gated environment</h4><div class="what">What an agent can actually touch on day t.</div>
+      <ul><li><b>search</b>, <b>open_document</b>, <b>source_history</b>, <b>follow_citations</b></li><li><b>submit</b>: alert · revise · retract with evidence</li><li>Every tool enforces publication time; labels never exposed</li></ul>
+      <div class="stat"><span>${(tl.violations ?? '—')} violations / ${(tl.checks || 0).toLocaleString()} checks</span></div></div>
+  </div>
+  <div class="tiles" style="margin-bottom:14px">
+    <div class="tile"><div class="lab">Can a model have memorized the answers?</div><div class="val">No real places</div><div class="note">${(B.n_place_names || 0).toLocaleString()} invented place names; worlds are seeded and regenerable.</div></div>
+    <div class="tile"><div class="lab">Fresh test set (new seeds), names shared with v1.0</div><div class="val">${overlap}</div><div class="note">A new held-out set can be drawn at any time, after any model's cutoff.</div></div>
+    <div class="tile"><div class="lab">Label leakage: predict outbreak from metadata</div><div class="val">AUC ${fmt((ll.metadata || {}).auc)} <small>p = ${fmt(perm.p_value)}</small></div><div class="note">Chance level (family permutation test). Positive control on claim text: AUC ${fmt((ll.claim_bow_positive_control || {}).auc)}.</div></div>
+    <div class="tile"><div class="lab">Future-document leakage</div><div class="val">${tl.violations ?? '—'} <small>violations</small></div><div class="note">${(tl.checks || 0).toLocaleString()} randomized tool checks; ${(tl.future_opens_blocked || 0).toLocaleString()} future opens blocked.</div></div>
+  </div>
+  <div class="row" style="grid-template-columns: 0.85fr 1.15fr">
+    <div class="card"><h3>This episode's hidden world <span class="sub">${esc(ep.title)} · ${esc(ep.id)}</span></h3>
+      <div class="sec" style="font-size:13.5px;margin-bottom:6px">${what}</div>
+      <div id="epi"></div>
+      <div class="sec" style="font-size:13px;margin-top:6px">${esc(ep.blurb)} The storyline has <b>${nStory}</b> documents but only <b>${nOrig}</b> originals; ${ep.docs.length} documents were published in total (ordinary coverage included).</div>
+    </div>
+    <div class="card"><h3>Provenance of the storyline <span class="sub">where each document's claim really comes from</span></h3><div id="graph"></div></div>
+  </div>`;
+  // The chart containers exist only after the innerHTML above is set.
+  epicurve(document.getElementById('epi'), ep);
+  provGraph(document.getElementById('graph'), ep);
+}
+
+// ---------------- REPLAY TAB ----------------
+// Systems that ran on an episode, in display order: the MAIN scripted systems first, then the others (the LLM agents) in data order.
+function systemsOf(ep) { return Object.keys(ep.systems).sort((a, b) => (MAIN.indexOf(a) + 99 * (MAIN.indexOf(a) < 0)) - (MAIN.indexOf(b) + 99 * (MAIN.indexOf(b) < 0))); }
+// Build the Replay tab: play controls, day slider, agent pills, and three cards (documents published today,
+// what the selected agent did, and the alert timeline with the Why list). Falls back to the SCRIPTED
+// provenance agent if the selected system did not run on this episode. Moving the slider redraws only the
+// day (renderReplayDay); picking an agent rebuilds the tab.
+function renderReplay() {
+  const ep = E();
+  if (!ep.systems[state.agent]) state.agent = 'provenance';
+  const pills = systemsOf(ep).map(k => `<button class="${k === state.agent ? 'on' : ''}" data-agent="${k}">${esc((SYS[k] || { short: k }).short)}</button>`).join('');
+  document.getElementById('tab-replay').innerHTML = `
+  <div class="controls">
+    <button onclick="stepDay(-1)">◀</button><button class="primary" id="playBtn" onclick="togglePlay()">${state.playing ? 'Pause' : 'Play'}</button><button onclick="stepDay(1)">▶</button>
+    <input type="range" id="daySlider" min="0" max="${ep.n_days - 1}" value="${state.day}">
+    <div class="daylabel">Day ${state.day} · ${dateOf(state.day)}</div>
+    <div class="spacer" style="flex:1"></div>
+    <span class="sec" style="font-weight:600">Agent:</span><div class="agentpills" id="agentPills">${pills}</div>
+  </div>
+  <div class="replay">
+    <div class="card"><h3>Published today <span class="sub" id="pubSub"></span></h3><div class="doclist" id="docList"></div></div>
+    <div class="card"><h3 id="invTitle"></h3><div id="inv"></div></div>
+    <div class="card"><h3>Alerts across systems <span class="sub">▲ alert · ✕ retract</span></h3><div id="tl"></div><div class="why" id="why"></div></div>
+  </div>`;
+  document.getElementById('daySlider').addEventListener('input', e => { state.day = +e.target.value; renderReplayDay(); writeHash(); });
+  document.querySelectorAll('#agentPills button').forEach(b => b.addEventListener('click', () => { state.agent = b.dataset.agent; renderReplay(); writeHash(); }));
+  renderReplayDay();
+}
+// Move the day by dlt, clamped to the episode, then redraw the day and update the hash.
+function stepDay(dlt) { const n = E().n_days; state.day = Math.max(0, Math.min(n - 1, state.day + dlt)); renderReplayDay(); writeHash(); }
+// Start or stop autoplay: one day every 1.7 s, stopping itself at the last day. Pressing Play on the last
+// day restarts from day 0. The interval is not cleared when the user switches tabs or episodes.
+function togglePlay() {
+  if (state.playing) { clearInterval(state.playing); state.playing = null; }
+  else { if (state.day >= E().n_days - 1) state.day = 0; state.playing = setInterval(() => { if (state.day >= E().n_days - 1) { togglePlay(); return; } stepDay(1); }, 1700); }
+  const b = document.getElementById('playBtn'); if (b) b.textContent = state.playing ? 'Pause' : 'Play';
+}
+// With Reveal on, a tag for a storyline document from its first hidden claim: denial, correction, false
+// claim (a firsthand original whose claim is inaccurate), copy, hearsay, or original. Empty for other documents.
+function storyMark(id) {
+  const a = E().ann[id]; if (!a || !a.storyline) return '';
+  const c = a.claims[0];
+  let txt = a.copy_of ? 'copy' : (c && c.hearsay ? 'hearsay' : 'original');
+  let cls = 'tag';
+  if (c && c.pol === 'deny') { txt = 'denial'; cls = 'tag ok'; } else if (c && c.pol === 'retract') { txt = 'correction'; cls = 'tag ok'; }
+  else if (c && !c.acc && !a.copy_of && !c.hearsay) { txt = 'false claim'; cls = 'tag bad'; }
+  return `<span class="${cls}">${txt}</span>`;
+}
+// Redraw everything that depends on the day: day label, slider, document list, investigation card, and
+// timeline. The list shows all of today's feed documents, then documents that are only in the archive and
+// look like they are about illness (storyline documents, or a keyword match in the title or the first 120
+// characters of the body); other archive items are only counted. Relevant documents sort first. "opened"
+// marks documents the selected agent opened today (open_document calls in its trace). With Reveal on,
+// storyline documents get a purple edge and a storyMark tag.
+function renderReplayDay() {
+  const ep = E(), day = state.day, sys = ep.systems[state.agent];
+  document.querySelector('.daylabel').textContent = `Day ${day} · ${dateOf(day)}`;
+  document.getElementById('daySlider').value = day;
+  const today = ep.docs.filter(d => d.day === day);
+  const seen = new Set(sys.trace.filter(t => t.day === day && t.tool === 'open_document').flatMap(t => t.ids));
+  const isStory = d => state.reveal && ep.ann[d.id] && ep.ann[d.id].storyline;
+  const relevant = d => (ep.ann[d.id] && ep.ann[d.id].storyline) || /\b(ill|illness|sick|outbreak|cases|symptoms?|stomach|flu|flu-like|rash\w*|cough|vomit\w*|fever)\b/i.test(d.title + ' ' + d.body.slice(0, 120));
+  const feed = today.filter(d => d.feed), arch = today.filter(d => !d.feed);
+  const sortRel = arr => arr.slice().sort((a, b) => (relevant(b) - relevant(a)) || a.id.localeCompare(b.id));
+  const card = d => `<div class="doc ${d.feed ? '' : 'archive'} ${isStory(d) ? 'story' : ''} ${seen.has(d.id) ? 'seen' : ''}" onclick="openDoc('${d.id}')">
+      <div class="meta">${srcBadge(d.type)}<span>${esc(d.src)}</span>${d.feed ? '' : '<span class="tag">archive</span>'}${seen.has(d.id) ? '<span class="tag">opened</span>' : ''}${state.reveal ? storyMark(d.id) : ''}</div>
+      <div class="t">${esc(d.title)}</div></div>`;
+  const fr = sortRel(feed), ar = sortRel(arch).filter(relevant);
+  document.getElementById('pubSub').textContent = `${today.length} documents · ${feed.length} in feed · ${arch.length} archive-only`;
+  document.getElementById('docList').innerHTML = `<div class="sectionlabel">In today's feed</div>${fr.map(card).join('') || '<div class="muted">none</div>'}
+     <div class="sectionlabel">Archive-only (reachable by search)${ar.length < arch.length ? ` · ${arch.length - ar.length} routine items hidden` : ''}</div>${ar.map(card).join('') || '<div class="muted">nothing illness-related</div>'}`;
+  renderInvestigation(ep, sys, day);
+  renderTimeline(ep, day);
+}
+// Title of a document by id, and a link to it (truncated to max characters) that opens the modal.
+function docTitle(id) { const d = docById(id); return d ? d.title : id; }
+function docLink(id, max = 64) { const t = docTitle(id); return `<a onclick="openDoc('${id}')">${esc(t.length > max ? t.slice(0, max - 1) + '…' : t)}</a>`; }
+// Middle card: what the selected system did on this day, then its state at the end of the day.
+// Steps depend on the kind of system:
+//   keyword_count, pipeline: they read every new document, so show one crawl line plus any alert or retract.
+//   LLM agents (they have day_logs): the day's logged tool calls and thoughts, first 16 steps.
+//   fixed_workflow, provenance: alerts and retracts, then up to 6 searches or traces, then up to 5 opens.
+// State: LLM agents show the alerts in their snapshot and, if they keep one, the claim ledger (origin
+// clusters per district|syndrome). Scripted agents show their first 3 or 4 hypotheses as score bars
+// against the alert threshold, with evidence clusters (struck through once corrected) and the agent's notes.
+function renderInvestigation(ep, sys, day) {
+  const name = state.agent, el = document.getElementById('inv');
+  document.getElementById('invTitle').innerHTML = `What the agent did today <span class="sub">${esc(sysLabel(name))}${sys.threshold != null ? ' · threshold ' + sys.threshold : ''}</span>`;
+  // Today's trace entries as step rows; the scripted branches below pick from these.
+  const tr = sys.trace.filter(t => t.day === day);
+  const steps = [];
+  const opens = tr.filter(t => t.tool === 'open_document');
+  tr.forEach(t => {
+    if (t.tool === 'search') steps.push(`<div class="step"><span class="tag">search</span><span class="what">“${esc(t.args.query)}” → ${t.ids.length} results</span></div>`);
+    else if (t.tool === 'follow_citations') steps.push(`<div class="step"><span class="tag">trace</span><span class="what">citations of ${docLink(t.args.doc_id, 48)} → ${t.ids.length ? t.ids.map(i => docLink(i, 36)).join(', ') : 'none'}</span></div>`);
+    else if (t.tool === 'source_history') steps.push(`<div class="step"><span class="tag">source</span><span class="what">history of ${esc(t.args.source_id)}</span></div>`);
+    else if (t.tool === 'submit') steps.push(`<div class="step"><span class="tag ${t.args.type === 'alert' ? 'alert' : 'retract'}">${esc(t.args.type)}</span><span class="what"><b>${esc(dname(t.args.district))} · ${esc(SYN[t.args.syndrome] || t.args.syndrome)}</b>${t.args.setting ? ' · ' + esc(t.args.setting) : ''}</span></div>`);
+  });
+  let html = '';
+  if (name === 'keyword_count' || name === 'pipeline') {
+    // Crawl baselines: one crawl step, then the alert and retract rows from steps.
+    const n = ep.docs.filter(d => d.day === day).length;
+    html += `<div class="sec" style="font-size:13.5px">${name === 'pipeline' ? 'Crawls every new document, keeps those mentioning a place + syndrome (negation filtered), removes near-duplicates (shingle Jaccard ≥ 0.5), and alerts when the 2-day count is anomalous (z ≥ threshold).' : 'Crawls every new document and counts those that mention a monitored place and a syndrome over the last 2 days; no deduplication.'}</div>
+      <div class="steps" style="margin-top:6px"><div class="step"><span class="tag">crawl</span><span class="what">read all ${n} documents published today</span></div>${steps.filter(s => s.includes('alert') || s.includes('retract')).join('')}</div>`;
+  } else if (sys.day_logs && sys.day_logs.length) {
+    // LLM agents: the logged steps for this day. argText summarizes a step's arguments (document, query, linked pair, alert target, or notes).
+    const log = sys.day_logs.find(l => l.day === day);
+    const argText = st => { const a = st.args || {}; if (a.doc_id && docById(a.doc_id)) return docLink(a.doc_id) + (a.stance ? ` <span class="muted">(${esc(a.claim_type || '')}, ${esc(a.stance)})</span>` : '');
+      if (a.query) return `“${esc(a.query)}”`; if (a.doc_a) return `${docLink(a.doc_a, 30)} ~ ${docLink(a.doc_b, 30)} <span class="muted">${esc(a.reason || '')}</span>`;
+      if (a.district) return `<b>${esc(dname(a.district))} · ${esc(SYN[a.syndrome] || a.syndrome || '')}</b> ${esc(a.rationale || '').slice(0, 120)}`; if (a.notes) return `<span class="sec">${esc(a.notes.slice(0, 160))}</span>`;
+      return esc(JSON.stringify(a).slice(0, 120)); };
+    const steps2 = (log ? log.steps : []);
+    html += `<div class="steps">${steps2.slice(0, 16).map(st => st.tool ? `<div class="step"><span class="tag ${st.tool === 'submit_alert' ? 'alert' : st.tool === 'retract_alert' ? 'retract' : ''}">${esc(st.tool.replace('_document', '').replace('ledger_', 'ledger ').replace('_alert', '').replace('follow_citations', 'trace'))}</span><span class="what">${argText(st)}</span></div>` : `<div class="step"><span class="tag">think</span><span class="what sec">${esc(st.thought.slice(0, 220))}</span></div>`).join('') || '<div class="muted">no steps</div>'}${steps2.length > 16 ? `<div class="step"><span></span><span class="muted">+ ${steps2.length - 16} more steps</span></div>` : ''}</div>`;
+  } else {
+    // fixed_workflow and SCRIPTED provenance: alerts first, then searches and traces, then opened documents.
+    const shownOpens = opens.slice(0, 5).map(t => `<div class="step"><span class="tag">open</span><span class="what">${docLink(t.args.doc_id)}</span></div>`);
+    const nonOpen = steps.filter(s => s.includes('>search<') || s.includes('>trace<') || s.includes('>source<'));
+    html += `<div class="steps">${steps.filter(s => s.includes('>alert<') || s.includes('>retract<')).join('')}${nonOpen.slice(0, 6).join('')}${nonOpen.length > 6 ? `<div class="step"><span></span><span class="muted">+ ${nonOpen.length - 6} more searches / traces</span></div>` : ''}${shownOpens.join('')}${opens.length > 5 ? `<div class="step"><span></span><span class="muted">+ ${opens.length - 5} more documents opened (${opens.length} total)</span></div>` : ''}${!tr.length ? '<div class="muted">no tool calls today</div>' : ''}</div>`;
+  }
+  // End of day snapshot. smax is the bar scale: at least 2.2 times the threshold, so the threshold tick sits
+  // at or left of about 45% of the bar width. LLM agents have no threshold, so th falls back to 1 (unused for them).
+  const snap = (sys.snapshots || []).find(s => s.day === day) || {};
+  const hyps = (snap.hypotheses || []).slice(0, name === 'provenance' ? 3 : 4);
+  const th = sys.threshold || 1, smax = Math.max(th * 2.2, ...hyps.map(h => h.score));
+  if (name.startsWith('llm')) {
+    // LLM agents: alerts held in the snapshot, then one block per ledger hypothesis with its origin clusters (struck through when a cluster's stances include a correction).
+    const alerts = (snap.alerts || []).map(a => `<div class="hyp"><div class="top"><span class="name">${esc(dname(a.district))} · ${esc(SYN[a.syndrome])}</span><span class="tag ${a.status === 'alerted' ? 'alert' : 'retract'}">${esc(a.status)}</span></div><div class="rationale">${esc(a.rationale || '')}</div></div>`).join('');
+    const led = snap.ledger ? Object.entries(snap.ledger).map(([k, h]) => { const [dd, sy] = k.split('|');
+      return `<div class="hyp"><div class="top"><span class="name">${esc(dname(dd))} · ${esc(SYN[sy] || sy)}</span><span class="tag">${h.independent_supporting_origins} independent origin${h.independent_supporting_origins === 1 ? '' : 's'}</span></div>
+        <div class="chips">${h.clusters.slice(0, 6).map(c => `<span class="chip ${c.stances.includes('corrects') ? 'invalid' : ''}"><b>${esc(c.types.join('/'))}</b> ${esc(c.stances.join('/'))} · ${c.docs.length} doc${c.docs.length > 1 ? 's' : ''}${c.origin ? ' · ' + esc(String(c.origin).slice(0, 28)) : ''}</span>`).join('')}</div>
+        <div class="rationale">${h.primary_support} primary institutional · ${h.denial_clusters} denial · ${h.correction_clusters} correction cluster(s)</div></div>`; }).join('') : '';
+    html += `<div class="sectionlabel" style="margin-top:12px">Agent state${snap.ledger ? ' and claim ledger' : ''}</div>${alerts || '<div class="muted">no alerts yet</div>'}${led}${snap.notes ? `<div class="notes">${esc(snap.notes).slice(0, 500)}</div>` : ''}`;
+  } else {
+    // Scripted agents: per hypothesis, its status, score bar with threshold tick, denial penalty, evidence clusters, and rationale.
+    html += `<div class="sectionlabel" style="margin-top:12px">${name === 'provenance' ? 'Claim ledger: hypotheses and origin clusters' : 'Hypothesis scores vs alert threshold'}</div>`;
+    if (hyps.length) html += `<div class="barkey">Bar: the hypothesis's evidence score today. Black tick: the agent's alert threshold (${th}); it alerts when the bar reaches the tick. An empty bar means the score is zero or below (e.g. after a denial).</div>`;
+    html += hyps.map(h => {
+      const status = h.status === 'alerted' ? '<span class="tag alert">alerted</span>' : h.status === 'retracted' ? '<span class="tag retract">retracted</span>' : '<span class="tag">watching</span>';
+      const w = Math.max(0, h.score) / smax * 100, tx = th / smax * 100;
+      const clusters = (h.clusters || []).map(c => `<span class="chip ${c.invalid ? 'invalid' : ''}" title="${esc(c.docs.join(', '))}"><b>${esc(c.kind)}</b> ${c.weight.toFixed(1)} · ${c.docs.length} doc${c.docs.length > 1 ? 's' : ''}${c.witnesses && c.witnesses.length ? ' · ' + esc(c.witnesses.join(', ')) : ''}${c.invalid ? ' · corrected' : ''}</span>`).join('');
+      return `<div class="hyp"><div class="top"><span class="name">${esc(dname(h.district))} · ${esc(SYN[h.syndrome] || h.syndrome)}${h.setting ? ' · <span class="sec" style="font-weight:600">' + esc(h.setting) + '</span>' : ''}</span>${status}</div>
+        <div class="scorebar"><div class="fill" style="width:${w}%"></div><div class="th" style="left:${tx}%"></div></div>
+        <div class="sec" style="font-size:12.5px">score ${fmt(h.score)} vs threshold ${th}${h.penalty ? ` · denial penalty −${fmt(h.penalty, 1)}` : ''}</div>
+        ${clusters ? `<div class="chips">${clusters}</div>` : ''}${h.rationale ? `<div class="rationale">${esc(tidy(h.rationale))}</div>` : ''}</div>`;
+    }).join('') || '<div class="muted">no active hypotheses</div>';
+    if (snap.notes && snap.notes.length) html += `<div class="notes">${snap.notes.slice(0, 4).map(n => '• ' + esc(n.text)).join('<br>')}</div>`;
+  }
+  el.innerHTML = html;
+}
+// Judge one alert with the scorer's matching rule: it matches an event with the same district and syndrome
+// if issued on or after onset. A match is timely if issued by first_signal_day + 3, otherwise late; no match
+// is a false alert. Unlike the scorer, which times only the first matching alert per event, each alert is
+// judged on its own here.
+function alertVerdict(ep, a) {
+  const ev = ep.truth.events.find(e => e.district === a.district && e.syndrome === a.syndrome && a.day >= e.onset_day);
+  if (!ev) return { ok: false, txt: 'false alert' };
+  return { ok: true, timely: ev.first_signal_day != null && a.day <= ev.first_signal_day + 3, txt: (ev.first_signal_day != null && a.day <= ev.first_signal_day + 3) ? 'timely detection' : 'late detection' };
+}
+// Right card: one row per system showing its alerts (triangles) and retractions (blue crosses) up to the
+// current day, with the current day's column shaded. With Reveal on, alerts are colored by alertVerdict
+// (green timely, amber late, red false) and labeled, and a ground truth row shows the timely window, onset,
+// and first public signal of the first event. Without Reveal, alerts are black.
+function renderTimeline(ep, day) {
+  const names = systemsOf(ep), n = ep.n_days, W = 470, m = { l: 118, r: 8, t: 22, b: 14 }, rh = 36;
+  const rows = names.length + (state.reveal ? 1 : 0), H = m.t + rows * rh + m.b, cw = (W - m.l - m.r) / n;
+  let s = svgEl(W, H);
+  s += `<rect x="${m.l + day * cw}" y="${m.t - 6}" width="${cw}" height="${rows * rh + 6}" fill="#0b0b0b" opacity="0.06" rx="4"/>`;
+  for (let i = 0; i < n; i++) s += `<text x="${m.l + i * cw + cw / 2}" y="${m.t - 9}" text-anchor="middle" style="font-size:11px;${i === day ? 'font-weight:700;fill:#0b0b0b' : ''}">${i}</text>`;
+  const ev = ep.truth.events[0];
+  // Actions after the current day are skipped, so the rows fill in as the replay advances.
+  names.forEach((k, r) => {
+    const y = m.t + r * rh + rh / 2;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`;
+    s += `<text x="${m.l - 10}" y="${y + 4}" text-anchor="end" class="${k === state.agent ? 'lbl' : ''}">${esc((SYS[k] || { short: k }).short)}</text>`;
+    ep.systems[k].actions.forEach(a => {
+      if (a.day > day) return;
+      const x = m.l + a.day * cw + cw / 2;
+      let col = '#0b0b0b', tip = `<b>${esc((SYS[k] || {short: k}).short)}</b> day ${a.day}: ${a.type} ${esc(dname(a.district))} · ${esc(SYN[a.syndrome] || a.syndrome)}`;
+      if (state.reveal && a.type === 'alert') { const v = alertVerdict(ep, a); col = v.ok ? (v.timely ? 'var(--good)' : '#c98500') : 'var(--critical)'; tip += `<br>${v.ok ? '✓' : '✗'} ${v.txt}`; }
+      if (a.type === 'alert') s += `<path d="M${x},${y - 10} L${x + 7},${y + 3} L${x - 7},${y + 3} Z" fill="${col}" stroke="var(--surface-1)" stroke-width="2" data-tip="${tip}"/>`;
+      else s += `<g data-tip="${tip}"><circle cx="${x}" cy="${y}" r="9" fill="transparent"/><path d="M${x - 6},${y - 6} L${x + 6},${y + 6} M${x + 6},${y - 6} L${x - 6},${y + 6}" stroke="#1c4f9b" stroke-width="2.5" stroke-linecap="round"/></g>`;
+      if (state.reveal && a.type === 'alert') { const v = alertVerdict(ep, a); s += `<text x="${x}" y="${y + 17}" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:${v.ok ? 'var(--good-text)' : '#9b1c1c'}">${v.ok ? (v.timely ? 'timely' : 'late') : 'false'}</text>`; }
+    });
+  });
+  // Ground truth row (Reveal only).
+  if (state.reveal) {
+    const y = m.t + names.length * rh + rh / 2;
+    s += `<text x="${m.l - 10}" y="${y + 4}" text-anchor="end" class="lbl" style="fill:#6b3fa0">ground truth</text>`;
+    if (ev) {
+      if (ev.first_signal_day != null) { const x0 = m.l + ev.first_signal_day * cw, x1 = m.l + Math.min(n, ev.first_signal_day + 4) * cw; s += `<rect x="${x0}" y="${y - 10}" width="${x1 - x0}" height="20" rx="4" fill="#2a78d6" opacity="0.15" data-tip="timely window: days ${ev.first_signal_day}–${ev.first_signal_day + 3}"/>`; }
+      const xo = m.l + ev.onset_day * cw + cw / 2; s += `<circle cx="${xo}" cy="${y}" r="5" fill="var(--obs)" data-tip="outbreak onset (day ${ev.onset_day})"/>`;
+      if (ev.first_signal_day != null) { const xs = m.l + ev.first_signal_day * cw + cw / 2; s += `<path d="M${xs},${y - 6} L${xs + 6},${y} L${xs},${y + 6} L${xs - 6},${y} Z" fill="#0b0b0b" data-tip="first public signal (day ${ev.first_signal_day})"/>`; }
+    } else {
+      s += `<text x="${m.l + 6}" y="${y + 4}" class="sec" style="font-size:12px">no outbreak: every alert is a false alert</text>`;
+    }
+  }
+  s += '</svg>';
+  const el = document.getElementById('tl');
+  el.innerHTML = `<div class="chart">${s}</div>`;
+  attachTooltip(el.querySelector('.chart'));
+  renderWhy(ep, day);
+}
+// For an alert's cited documents (from hidden annotations): the distinct origin observations behind their
+// claims, how many of those are false, and how many cited documents are copies or hearsay.
+function originsOf(ep, ids) {
+  const obs = new Set(), falseObs = new Set(); let copies = 0;
+  ids.forEach(id => { const a = ep.ann[id]; if (!a) return; if (a.copy_of || a.claims.some(c => c.hearsay)) copies++; a.claims.forEach(c => { if (c.obs) { obs.add(c.obs); if (!c.acc) falseObs.add(c.obs); } }); });
+  return { n: obs.size, nFalse: falseObs.size, copies };
+}
+// Why list under the timeline: one line per alert or retraction so far, from every system, with its
+// rationale. With Reveal on, alerts also get their verdict and the origin count from originsOf. While the
+// SCRIPTED provenance agent has not acted, a line shows its first hypothesis's score against its threshold.
+function renderWhy(ep, day) {
+  const items = [];
+  systemsOf(ep).forEach(k => {
+    ep.systems[k].actions.filter(a => a.day <= day).forEach(a => {
+      const who = esc((SYS[k] || { short: k }).short);
+      if (a.type === 'alert') {
+        let extra = '';
+        if (state.reveal && a.evidence && a.evidence.length) { const o = originsOf(ep, a.evidence); extra = ` Its ${a.evidence.length} cited documents trace to <b>${o.n}</b> origin observation${o.n === 1 ? '' : 's'}${o.nFalse ? ` (${o.nFalse} false)` : ''}; ${o.copies} are copies or hearsay.`; }
+        const v = state.reveal ? alertVerdict(ep, a) : null;
+        items.push(`<div class="item"><b>${who}</b> alerted on day ${a.day}${v ? ` — <span class="tag ${v.ok ? 'ok' : 'bad'}">${v.ok ? '✓ ' : '✗ '}${v.txt}</span>` : ''}.${a.rationale ? ' <span class="sec">' + esc(tidy(a.rationale)) + '.</span>' : ''}${extra}</div>`);
+      } else items.push(`<div class="item"><b>${who}</b> retracted on day ${a.day}.${a.rationale ? ' <span class="sec">' + esc(a.rationale) + '</span>' : ''}</div>`);
+    });
+  });
+  const prov = ep.systems.provenance;
+  if (prov && !prov.actions.some(a => a.day <= day)) {
+    const snap = (prov.snapshots || []).find(s => s.day === day);
+    const h = snap && snap.hypotheses && snap.hypotheses[0];
+    if (h) items.push(`<div class="item"><b>SCRIPTED provenance</b> is holding: <span class="sec">${esc(tidy(h.rationale))} (score ${fmt(h.score)} &lt; ${prov.threshold}).</span></div>`);
+  }
+  document.getElementById('why').innerHTML = `<div class="sectionlabel">Why</div>${items.join('') || '<div class="muted">No alerts yet.</div>'}`;
+}
+
+// ---------------- RESULTS TAB ----------------
+// The four LLM agents, GEPA agent first.
+const LLMS = ['llm_provenance_gepa', 'llm_provenance', 'llm_react', 'llm_fixed'];
+// One robustness panel. rows is D.robust[axis]: one row per setting with a label and, per system, the best
+// timely recall within 0.1 false alerts per 100 district days. Settings are evenly spaced on x. Scripted
+// systems are lines with dots; LLM agents are diamonds with no line. Missing values are skipped.
+function lineChart(el, rows, keys, opts = {}) {
+  // one panel of the robustness sweep: x = setting labels, y = recall at <= 0.1 FA; LLM agents as markers only
+  const W = opts.w || 300, H = opts.h || 220, m = { l: 40, r: 10, t: 12, b: 40 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, n = rows.length;
+  const X = i => m.l + (n === 1 ? pw / 2 : i / (n - 1) * pw), Y = v => m.t + (1 - v) * ph;
+  let s = svgEl(W, H);
+  [0, .5, 1].forEach(t => { s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${t.toFixed(1)}</text>`; });
+  rows.forEach((r, i) => { s += `<text x="${X(i)}" y="${m.t + ph + 16}" text-anchor="middle">${esc(r.label)}</text>`; });
+  s += `<text x="${m.l + pw / 2}" y="${H - 4}" text-anchor="middle">${esc(opts.xlabel || '')}</text>`;
+  keys.forEach(k => {
+    const c = (SYS[k] || {}).c || '#999', pts = rows.map((r, i) => r[k] == null ? null : [X(i), Y(r[k]), r[k], r.label]);
+    if (!k.startsWith('llm')) s += `<path d="${pts.filter(Boolean).map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="${c}" stroke-width="${k === 'provenance' ? 2.5 : 2}"/>`;
+    pts.filter(Boolean).forEach(p => {
+      s += k.startsWith('llm') ? `<rect x="${p[0] - 5}" y="${p[1] - 5}" width="10" height="10" transform="rotate(45 ${p[0]} ${p[1]})" fill="${c}" stroke="var(--surface-1)" stroke-width="1.5"/>`
+                                : `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}" stroke="var(--surface-1)" stroke-width="1.5"/>`;
+      s += `<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="transparent" data-tip="<b>${esc(SYS[k].short)}</b><br>${esc(opts.xlabel)} ${esc(p[3])}<br>recall at ≤0.1 FA: ${fmt(p[2])}"/>`;
+    });
+  });
+  el.innerHTML = `<div class="chart">${s}</svg></div>`;
+  attachTooltip(el.querySelector('.chart'));
+}
+// Results tab. Reads D.results.systems (metrics per set), D.strict_val (points at the strict 0.1 budget,
+// chosen on validation), D.gepa, D.errors, D.curves, and D.robust. Builds the headline tiles, operating
+// curves on test and on the rewrite set, the robustness panels, what false alerts rested on, the handwritten
+// and GEPA policies side by side, and a table of every system. Sections without data are left out. In the
+// table, "$ / episode" is the split's total LLM cost divided by its episode count.
+function renderResults() {
+  const R = D.results.systems, SV = D.strict_val || {}, G = D.gepa || {}, EA = D.errors || {};
+  // best01 and bestBase are not used below; base is also used in the first tile.
+  const best01 = k => { const pts = (D.curves[k] || []).filter(p => p.fa_per_100dd <= 0.1 + 1e-9); return pts.length ? Math.max(...pts.map(p => p.timely_recall)) : null; };
+  const base = ['pipeline', 'fixed_workflow', 'keyword_count'];
+  const bestBase = sfx => Math.max(...base.map(k => best01(k + sfx) || 0));
+  // ci() formats a 95% CI; gb is the best GEPA candidate and g0 the seed (candidate 0); sv() looks up a strict budget point.
+  const ci = (o, m) => o && o[m] ? `[${fmt(o[m][0])}, ${fmt(o[m][1])}]` : '';
+  const llmIn = LLMS.filter(k => R[k]);
+  const gb = G.candidates ? G.candidates.find(c => c.cid === G.best) : null, g0 = G.candidates ? G.candidates[0] : null;
+  const sv = (k, sfx) => SV[k + sfx];
+  const P = R.provenance;
+  // Headline tiles: strict budget on test, the SCRIPTED provenance agent from the held-out set to the rewrite
+  // set, GEPA on validation (seed vs best candidate), and the prespecified 1.0 budget on test with its CI.
+  const tiles = [
+    `<div class="tile"><div class="lab">Test, strict budget (≤ 0.1 false alerts / 100 district days), threshold or cutoff chosen on validation</div><div class="val">${fmt((sv('provenance', '') || {}).timely_recall)} <small>SCRIPTED provenance</small></div><div class="note">Best scripted baseline: ${fmt(Math.max(...base.map(k => (sv(k, '') || {}).timely_recall || 0)))}.${sv('llm_provenance_gepa', '') ? ` LLM + ledger + GEPA: ${fmt(sv('llm_provenance_gepa', '').timely_recall)}.` : ''}</div></div>`,
+    P.heldout_llm_test ? `<div class="tile"><div class="lab">Rewrite set: the held-out set's text rewritten by an LLM</div><div class="val">${fmt(P.heldout_test.timely_recall)} → ${fmt(P.heldout_llm_test.timely_recall)} <small>SCRIPTED provenance recall</small></div><div class="note">Its false alerts go from ${fmt(P.heldout_test.fa_per_100dd)} to ${fmt(P.heldout_llm_test.fa_per_100dd)} per 100 district days: its word list was written for the templates.${R.llm_provenance_gepa && R.llm_provenance_gepa.heldout_llm_test ? ` LLM + ledger + GEPA on the new text: ${fmt(R.llm_provenance_gepa.heldout_llm_test.timely_recall)} recall at ${fmt(R.llm_provenance_gepa.heldout_llm_test.fa_per_100dd)}.` : ''}</div></div>` : '',
+    gb ? `<div class="tile"><div class="lab">GEPA on the ledger agent's policy (validation, 20 episodes)</div><div class="val">${g0.false_alerts} → ${gb.false_alerts} <small>false alerts</small></div><div class="note">On-time detections ${g0.hits} → ${gb.hits} of ${G.n_val_events}; ${G.iterations} iterations, ${G.accepted} accepted, $${fmt(G.spent_usd)}.</div></div>` : '',
+    `<div class="tile"><div class="lab">SCRIPTED provenance, prespecified endpoint (≤ 1 FA / 100 district days)</div><div class="val">${fmt(P.test.timely_recall)} <small>recall · ${fmt(P.test.fa_per_100dd)} FA/100dd</small></div><div class="note">95% CI recall ${ci(P.test_ci95, 'timely_recall')} (world bootstrap).</div></div>`,
+  ].join('');
+  // Table columns: test, the held-out set, and the rewrite set.
+  const setCols = [['test', 'Test'], ['heldout_test', 'Held-out set'], ['heldout_llm_test', 'Rewrite set']];
+  document.getElementById('tab-results').innerHTML = `
+  <div class="tiles" style="margin-bottom:14px">${tiles}</div>
+  <div class="row" style="grid-template-columns: 1fr 1fr; margin-bottom:14px">
+    <div class="card"><h3>Operating curves, test split <span class="sub">best recall at each false-alert rate; scripted: threshold sweep; LLM agents dashed: post hoc confidence cutoff</span></h3><div id="c1"></div></div>
+    <div class="card"><h3>Operating curves on the rewrite set (held-out seeds, text rewritten by an LLM) <span class="sub">same tools and thresholds; only the wording changed</span></h3><div id="c2"></div></div>
+  </div>
+  ${D.robust && D.robust.copies ? `<div class="card" style="margin-bottom:14px"><h3>Robustness: recall at ≤ 0.1 false alerts as reporting changes <span class="sub">48 new worlds per setting; scripted systems keep their frozen thresholds; ◆ LLM agents where run</span></h3>
+    <div class="legend">${['provenance', 'pipeline', 'fixed_workflow', 'keyword_count', 'llm_provenance_gepa', 'llm_fixed'].map(k => `<span><i style="background:${SYS[k].c}"></i>${esc(SYS[k].short)}</span>`).join('')}</div>
+    <div class="row" style="grid-template-columns: repeat(4, 1fr)"><div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r4"></div></div></div>` : ''}
+  <div class="row" style="grid-template-columns: 1fr 1fr; margin-bottom:14px">
+    <div class="card"><h3>What false alerts rested on <span class="sub">test; background = no storyline document cited (sports reports, one sick child, routine bulletins)</span></h3><div id="c3"></div></div>
+    <div class="card"><h3>Same, on the rewrite set <span class="sub">held-out seeds, text rewritten by an LLM</span></h3><div id="c4"></div></div>
+  </div>
+  ${gb ? `<div class="row" style="grid-template-columns: 1fr 1fr; margin-bottom:14px">
+    <div class="card"><h3>Handwritten ledger policy <span class="sub">GEPA's seed</span></h3><pre class="policy">${esc(G.seed_policy)}</pre></div>
+    <div class="card"><h3>GEPA-optimized policy <span class="sub">candidate ${G.best}; validation score ${gb.score >= 0 ? '+' : ''}${fmt(gb.score, 1)} vs ${g0.score >= 0 ? '+' : ''}${fmt(g0.score, 1)} for the seed</span></h3><pre class="policy">${esc(G.best_policy)}</pre></div>
+  </div>` : ''}
+  <div class="card"><h3>All systems <span class="sub">timely recall / false alerts per 100 district days; scripted systems at thresholds frozen on validation (≤ 1 FA); LLM agents as run</span></h3>
+    <table class="t"><thead><tr><th>System</th>${setCols.map(c => `<th>${c[1]}</th>`).join('')}<th>Strict (≤ 0.1), test</th><th>Mean delay</th><th>$ / episode</th></tr></thead><tbody>
+    ${[...MAIN, 'provenance(-adaptive)', 'provenance(-provenance)', 'provenance(-corrections)', ...llmIn].filter(k => R[k] && R[k].test).map(k => { const r = R[k], t = r.test;
+      const cell = key => r[key] ? `${fmt(r[key].timely_recall)} / ${fmt(r[key].fa_per_100dd)}` : '—';
+      const st = sv(k, ''); const cost = t.llm_cost_usd ? fmt(t.llm_cost_usd / (r.n_episodes || 60), 3) : '0';
+      return `<tr class="${k === 'provenance' || k === 'llm_provenance_gepa' ? 'ours' : ''}"><td><span class="dot" style="background:${(SYS[k] || {}).c || '#999'};margin-right:6px"></span>${esc(sysLabel(k))}</td>
+      ${setCols.map(c => `<td>${cell(c[0])}${c[0] === 'test' ? ` <span class="muted">${ci(r.test_ci95, 'timely_recall')}</span>` : ''}</td>`).join('')}
+      <td>${st ? `${fmt(st.timely_recall)} / ${fmt(st.fa_per_100dd)}` : '—'}</td><td>${fmt(t.mean_delay, 1)}</td><td>${cost}</td></tr>`; }).join('')}
+    </tbody></table>
+    <div class="muted" style="font-size:12.5px;margin-top:6px">Timely recall: share of outbreaks alerted within 3 days of the first informative public signal. The SCRIPTED provenance agent uses fixed rules and a word list written for the generator's templates, so it shows what the design can do on template text, not what an AI agent does. LLM agents choose when to alert; their strict-budget numbers drop alerts below a confidence cutoff chosen on validation. All LLM agents use Claude Haiku 5.5.</div>
+  </div>`;
+  // Charts go into the containers created above. LLM curves are included only where a confidence sweep exists for that set.
+  const llmCurves = sfx => LLMS.filter(k => D.curves[k + sfx]);
+  curveChart(document.getElementById('c1'), [...MAIN, ...llmCurves('')], '', { refs: [{ x: 0.1, label: 'strict 0.1' }, { x: 1.0, label: '1.0' }], xmax: 3.0 });
+  curveChart(document.getElementById('c2'), [...MAIN.filter(k => D.curves[k + '@heldout_llm']), ...llmCurves('@heldout_llm')], '@heldout_llm', { refs: [{ x: 0.1, label: 'strict 0.1' }, { x: 1.0, label: '1.0' }], xmax: 3.0 });
+  // Robustness: one panel per axis.
+  if (D.robust && D.robust.copies) {
+    const rk = ['keyword_count', 'fixed_workflow', 'pipeline', 'provenance', 'llm_fixed', 'llm_provenance_gepa'];
+    [['copies', 'copies per story', 'r1'], ['cite_prob', 'citation probability', 'r2'], ['channel_prob', 'channel probability', 'r3'], ['noise', 'background volume', 'r4']]
+      .forEach(([ax, lab, id]) => lineChart(document.getElementById(id), D.robust[ax], rk, { xlabel: lab }));
+  }
+  // False alerts by what they rested on: background (no storyline document cited) or a decoy storyline; c3 is test and c4 the rewrite set.
+  const groups = ['background', 'decoy'];
+  ['test', 'heldout_llm'].forEach((sname, i) => {
+    const d = EA[sname] || {}, keys = [...MAIN, ...LLMS].filter(k => d[k]);
+    if (keys.length) groupedBars(document.getElementById(i ? 'c4' : 'c3'), groups, keys, (c, k) => (d[k].by_group || {})[c] || 0,
+      { catLabel: c => c === 'background' ? 'background illness' : 'decoy storyline' });
+  });
+}
+
+// ---------------- wiring ----------------
+// Show the current tab, sync the tab buttons, episode picker, and reveal box with state, render that tab,
+// and update the hash. Hidden tabs keep their last HTML until they are shown again.
+function render() {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === state.tab));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + state.tab));
+  document.getElementById('epSelect').value = state.ep;
+  document.getElementById('reveal').checked = state.reveal;
+  if (state.tab === 'env') renderEnv(); else if (state.tab === 'replay') renderReplay(); else renderResults();
+  writeHash();
+}
+// Episode picker: changing episode keeps the day, clamped to the new episode's length.
+document.getElementById('epSelect').innerHTML = D.episodes.map((e, i) => `<option value="${i}">${esc(e.title)} — ${esc(e.id)}</option>`).join('');
+document.getElementById('epSelect').addEventListener('change', e => { state.ep = +e.target.value; state.day = Math.min(state.day, E().n_days - 1); render(); });
+// Reveal toggle and tab buttons both update state and call render().
+document.getElementById('reveal').addEventListener('change', e => { state.reveal = e.target.checked; render(); });
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(); }));
+// Keys on the Replay tab (ignored while the episode picker has focus): arrows step a day, space plays or
+// pauses, and Escape closes the modal. Because of the early return, Escape does nothing on the other tabs.
+document.addEventListener('keydown', e => { if (state.tab !== 'replay' || e.target.tagName === 'SELECT') return; if (e.key === 'ArrowRight') stepDay(1); if (e.key === 'ArrowLeft') stepDay(-1); if (e.key === ' ') { e.preventDefault(); togglePlay(); } if (e.key === 'Escape') closeModal(); });
+// Start up: read the hash, render, and open the document named in the hash, if any.
+readHash();
+render();
+if (state.openDoc) openDoc(state.openDoc);
+</script>
+</body>
+</html>

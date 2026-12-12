@@ -1,0 +1,1394 @@
+{
+ "base": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 15139,
+    "checked": 15139
+   },
+   "docs_all_pass": 15139,
+   "docs": 15139,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 56887,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.46701388888888895,
+    "accuracy": 0.4166666666666667
+   },
+   "ordinary_bow": {
+    "auc": 0.453125,
+    "accuracy": 0.4583333333333333
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.46701388888888895,
+   "null_mean": 0.4559461805555555,
+   "null_95": 0.6424479166666667,
+   "p_value": 0.47652347652347654,
+   "p_holm": 1.0
+  }
+ },
+ "channel0.4": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1265,
+    "checked": 1265
+   },
+   "syndrome": {
+    "pass": 1134,
+    "checked": 1134
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 21,
+    "checked": 21
+   },
+   "polarity": {
+    "pass": 131,
+    "checked": 131
+   },
+   "no_hidden_vocab": {
+    "pass": 15126,
+    "checked": 15126
+   },
+   "docs_all_pass": 15126,
+   "docs": 15126,
+   "docs_with_claims": 1265
+  },
+  "temporal_leakage": {
+   "checks": 57004,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.35937499999999994,
+    "accuracy": 0.375
+   },
+   "ordinary_bow": {
+    "auc": 0.4791666666666667,
+    "accuracy": 0.5
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.998263888888889,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.35937499999999994,
+   "null_mean": 0.46159375,
+   "null_95": 0.65625,
+   "p_value": 0.8111888111888111,
+   "p_holm": 1.0
+  }
+ },
+ "channel0.6": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1135,
+    "checked": 1135
+   },
+   "witness": {
+    "pass": 281,
+    "checked": 281
+   },
+   "count": {
+    "pass": 27,
+    "checked": 27
+   },
+   "polarity": {
+    "pass": 131,
+    "checked": 131
+   },
+   "no_hidden_vocab": {
+    "pass": 15146,
+    "checked": 15146
+   },
+   "docs_all_pass": 15146,
+   "docs": 15146,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 57053,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.35590277777777773,
+    "accuracy": 0.3333333333333333
+   },
+   "ordinary_bow": {
+    "auc": 0.4375,
+    "accuracy": 0.4791666666666667
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.35590277777777773,
+   "null_mean": 0.4565451388888889,
+   "null_95": 0.6494791666666665,
+   "p_value": 0.7992007992007992,
+   "p_holm": 1.0
+  }
+ },
+ "channel0.8": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1273,
+    "checked": 1273
+   },
+   "syndrome": {
+    "pass": 1139,
+    "checked": 1139
+   },
+   "witness": {
+    "pass": 299,
+    "checked": 299
+   },
+   "count": {
+    "pass": 33,
+    "checked": 33
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 15150,
+    "checked": 15150
+   },
+   "docs_all_pass": 15150,
+   "docs": 15150,
+   "docs_with_claims": 1273
+  },
+  "temporal_leakage": {
+   "checks": 57324,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.4895833333333333,
+    "accuracy": 0.5416666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.5104166666666666,
+    "accuracy": 0.5
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.4895833333333333,
+   "null_mean": 0.4580104166666667,
+   "null_95": 0.642361111111111,
+   "p_value": 0.4115884115884116,
+   "p_holm": 1.0
+  }
+ },
+ "cite0": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 15139,
+    "checked": 15139
+   },
+   "docs_all_pass": 15139,
+   "docs": 15139,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 56457,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.4965277777777778,
+    "accuracy": 0.5208333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.4618055555555556,
+    "accuracy": 0.4583333333333333
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.4965277777777778,
+   "null_mean": 0.4570798611111111,
+   "null_95": 0.6423611111111112,
+   "p_value": 0.3866133866133866,
+   "p_holm": 1.0
+  }
+ },
+ "cite0.3": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 15139,
+    "checked": 15139
+   },
+   "docs_all_pass": 15139,
+   "docs": 15139,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 56676,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.5086805555555556,
+    "accuracy": 0.4791666666666667
+   },
+   "ordinary_bow": {
+    "auc": 0.4496527777777778,
+    "accuracy": 0.4583333333333333
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.5086805555555556,
+   "null_mean": 0.4586284722222222,
+   "null_95": 0.6493055555555556,
+   "p_value": 0.3336663336663337,
+   "p_holm": 1.0
+  }
+ },
+ "cite0.9": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 15139,
+    "checked": 15139
+   },
+   "docs_all_pass": 15139,
+   "docs": 15139,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 57110,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.46875,
+    "accuracy": 0.4791666666666667
+   },
+   "ordinary_bow": {
+    "auc": 0.4496527777777778,
+    "accuracy": 0.4583333333333333
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.46875,
+   "null_mean": 0.4538993055555555,
+   "null_95": 0.6511284722222221,
+   "p_value": 0.46053946053946054,
+   "p_holm": 1.0
+  }
+ },
+ "copies0": {
+  "factual_consistency": {
+   "location": {
+    "pass": 694,
+    "checked": 694
+   },
+   "syndrome": {
+    "pass": 600,
+    "checked": 600
+   },
+   "witness": {
+    "pass": 114,
+    "checked": 114
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 94,
+    "checked": 94
+   },
+   "no_hidden_vocab": {
+    "pass": 14596,
+    "checked": 14596
+   },
+   "docs_all_pass": 14596,
+   "docs": 14596,
+   "docs_with_claims": 694
+  },
+  "temporal_leakage": {
+   "checks": 54229,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.7256944444444445,
+    "accuracy": 0.6041666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.3854166666666667,
+    "accuracy": 0.4375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.7256944444444445,
+   "null_mean": 0.45971527777777776,
+   "null_95": 0.6510416666666667,
+   "p_value": 0.01098901098901099,
+   "p_holm": 0.2527472527472528
+  }
+ },
+ "copies0_cite0": {
+  "factual_consistency": {
+   "location": {
+    "pass": 694,
+    "checked": 694
+   },
+   "syndrome": {
+    "pass": 600,
+    "checked": 600
+   },
+   "witness": {
+    "pass": 114,
+    "checked": 114
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 94,
+    "checked": 94
+   },
+   "no_hidden_vocab": {
+    "pass": 14596,
+    "checked": 14596
+   },
+   "docs_all_pass": 14596,
+   "docs": 14596,
+   "docs_with_claims": 694
+  },
+  "temporal_leakage": {
+   "checks": 53855,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6788194444444444,
+    "accuracy": 0.625
+   },
+   "ordinary_bow": {
+    "auc": 0.3958333333333333,
+    "accuracy": 0.4791666666666667
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6788194444444444,
+   "null_mean": 0.45852777777777776,
+   "null_95": 0.6475694444444444,
+   "p_value": 0.03296703296703297,
+   "p_holm": 0.6593406593406593
+  }
+ },
+ "copies0_cite0.3": {
+  "factual_consistency": {
+   "location": {
+    "pass": 694,
+    "checked": 694
+   },
+   "syndrome": {
+    "pass": 600,
+    "checked": 600
+   },
+   "witness": {
+    "pass": 114,
+    "checked": 114
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 94,
+    "checked": 94
+   },
+   "no_hidden_vocab": {
+    "pass": 14596,
+    "checked": 14596
+   },
+   "docs_all_pass": 14596,
+   "docs": 14596,
+   "docs_with_claims": 694
+  },
+  "temporal_leakage": {
+   "checks": 54060,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6840277777777778,
+    "accuracy": 0.5833333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.37673611111111116,
+    "accuracy": 0.4166666666666667
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6840277777777778,
+   "null_mean": 0.46003125,
+   "null_95": 0.6424479166666667,
+   "p_value": 0.024975024975024976,
+   "p_holm": 0.5244755244755245
+  }
+ },
+ "copies0_cite0.9": {
+  "factual_consistency": {
+   "location": {
+    "pass": 694,
+    "checked": 694
+   },
+   "syndrome": {
+    "pass": 600,
+    "checked": 600
+   },
+   "witness": {
+    "pass": 114,
+    "checked": 114
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 94,
+    "checked": 94
+   },
+   "no_hidden_vocab": {
+    "pass": 14596,
+    "checked": 14596
+   },
+   "docs_all_pass": 14596,
+   "docs": 14596,
+   "docs_with_claims": 694
+  },
+  "temporal_leakage": {
+   "checks": 54396,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6875,
+    "accuracy": 0.6041666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.375,
+    "accuracy": 0.4375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6875,
+   "null_mean": 0.4573559027777777,
+   "null_95": 0.6493923611111111,
+   "p_value": 0.022977022977022976,
+   "p_holm": 0.5054945054945055
+  }
+ },
+ "copies3-5": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1529,
+    "checked": 1529
+   },
+   "syndrome": {
+    "pass": 1392,
+    "checked": 1392
+   },
+   "witness": {
+    "pass": 379,
+    "checked": 379
+   },
+   "count": {
+    "pass": 45,
+    "checked": 45
+   },
+   "polarity": {
+    "pass": 137,
+    "checked": 137
+   },
+   "no_hidden_vocab": {
+    "pass": 15365,
+    "checked": 15365
+   },
+   "docs_all_pass": 15365,
+   "docs": 15365,
+   "docs_with_claims": 1529
+  },
+  "temporal_leakage": {
+   "checks": 58060,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.5364583333333333,
+    "accuracy": 0.5416666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.36979166666666663,
+    "accuracy": 0.375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.5364583333333333,
+   "null_mean": 0.46613194444444445,
+   "null_95": 0.6615451388888889,
+   "p_value": 0.2887112887112887,
+   "p_holm": 1.0
+  }
+ },
+ "copies3-5_cite0": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1529,
+    "checked": 1529
+   },
+   "syndrome": {
+    "pass": 1392,
+    "checked": 1392
+   },
+   "witness": {
+    "pass": 379,
+    "checked": 379
+   },
+   "count": {
+    "pass": 45,
+    "checked": 45
+   },
+   "polarity": {
+    "pass": 137,
+    "checked": 137
+   },
+   "no_hidden_vocab": {
+    "pass": 15365,
+    "checked": 15365
+   },
+   "docs_all_pass": 15365,
+   "docs": 15365,
+   "docs_with_claims": 1529
+  },
+  "temporal_leakage": {
+   "checks": 57554,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6440972222222223,
+    "accuracy": 0.5416666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.375,
+    "accuracy": 0.375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6440972222222223,
+   "null_mean": 0.46754166666666663,
+   "null_95": 0.6598090277777778,
+   "p_value": 0.07192807192807193,
+   "p_holm": 1.0
+  }
+ },
+ "copies3-5_cite0.3": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1529,
+    "checked": 1529
+   },
+   "syndrome": {
+    "pass": 1392,
+    "checked": 1392
+   },
+   "witness": {
+    "pass": 379,
+    "checked": 379
+   },
+   "count": {
+    "pass": 45,
+    "checked": 45
+   },
+   "polarity": {
+    "pass": 137,
+    "checked": 137
+   },
+   "no_hidden_vocab": {
+    "pass": 15365,
+    "checked": 15365
+   },
+   "docs_all_pass": 15365,
+   "docs": 15365,
+   "docs_with_claims": 1529
+  },
+  "temporal_leakage": {
+   "checks": 57833,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.5277777777777778,
+    "accuracy": 0.5416666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.3715277777777778,
+    "accuracy": 0.375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.5277777777777778,
+   "null_mean": 0.4647777777777778,
+   "null_95": 0.6598090277777778,
+   "p_value": 0.3106893106893107,
+   "p_holm": 1.0
+  }
+ },
+ "copies3-5_cite0.9": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1529,
+    "checked": 1529
+   },
+   "syndrome": {
+    "pass": 1392,
+    "checked": 1392
+   },
+   "witness": {
+    "pass": 379,
+    "checked": 379
+   },
+   "count": {
+    "pass": 45,
+    "checked": 45
+   },
+   "polarity": {
+    "pass": 137,
+    "checked": 137
+   },
+   "no_hidden_vocab": {
+    "pass": 15365,
+    "checked": 15365
+   },
+   "docs_all_pass": 15365,
+   "docs": 15365,
+   "docs_with_claims": 1529
+  },
+  "temporal_leakage": {
+   "checks": 58302,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.5121527777777778,
+    "accuracy": 0.5416666666666666
+   },
+   "ordinary_bow": {
+    "auc": 0.3697916666666667,
+    "accuracy": 0.375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.5121527777777778,
+   "null_mean": 0.46433854166666666,
+   "null_95": 0.6631944444444444,
+   "p_value": 0.35364635364635366,
+   "p_holm": 1.0
+  }
+ },
+ "copies6-9": {
+  "factual_consistency": {
+   "location": {
+    "pass": 2019,
+    "checked": 2019
+   },
+   "syndrome": {
+    "pass": 1861,
+    "checked": 1861
+   },
+   "witness": {
+    "pass": 507,
+    "checked": 507
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 158,
+    "checked": 158
+   },
+   "no_hidden_vocab": {
+    "pass": 15821,
+    "checked": 15821
+   },
+   "docs_all_pass": 15821,
+   "docs": 15821,
+   "docs_with_claims": 2019
+  },
+  "temporal_leakage": {
+   "checks": 61051,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.7326388888888888,
+    "accuracy": 0.6458333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.5295138888888888,
+    "accuracy": 0.5416666666666666
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.9965277777777778,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.7326388888888888,
+   "null_mean": 0.4636423611111111,
+   "null_95": 0.6580729166666667,
+   "p_value": 0.00999000999000999,
+   "p_holm": 0.23976023976023975
+  }
+ },
+ "copies6-9_cite0": {
+  "factual_consistency": {
+   "location": {
+    "pass": 2019,
+    "checked": 2019
+   },
+   "syndrome": {
+    "pass": 1861,
+    "checked": 1861
+   },
+   "witness": {
+    "pass": 507,
+    "checked": 507
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 158,
+    "checked": 158
+   },
+   "no_hidden_vocab": {
+    "pass": 15821,
+    "checked": 15821
+   },
+   "docs_all_pass": 15821,
+   "docs": 15821,
+   "docs_with_claims": 2019
+  },
+  "temporal_leakage": {
+   "checks": 60521,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6440972222222222,
+    "accuracy": 0.5208333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.5208333333333333,
+    "accuracy": 0.5208333333333334
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.9965277777777778,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6440972222222222,
+   "null_mean": 0.46365972222222224,
+   "null_95": 0.658159722222222,
+   "p_value": 0.06593406593406594,
+   "p_holm": 1.0
+  }
+ },
+ "copies6-9_cite0.3": {
+  "factual_consistency": {
+   "location": {
+    "pass": 2019,
+    "checked": 2019
+   },
+   "syndrome": {
+    "pass": 1861,
+    "checked": 1861
+   },
+   "witness": {
+    "pass": 507,
+    "checked": 507
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 158,
+    "checked": 158
+   },
+   "no_hidden_vocab": {
+    "pass": 15821,
+    "checked": 15821
+   },
+   "docs_all_pass": 15821,
+   "docs": 15821,
+   "docs_with_claims": 2019
+  },
+  "temporal_leakage": {
+   "checks": 60785,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6440972222222222,
+    "accuracy": 0.6458333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.5243055555555556,
+    "accuracy": 0.5416666666666666
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.9965277777777778,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6440972222222222,
+   "null_mean": 0.4648784722222222,
+   "null_95": 0.66328125,
+   "p_value": 0.07792207792207792,
+   "p_holm": 1.0
+  }
+ },
+ "copies6-9_cite0.9": {
+  "factual_consistency": {
+   "location": {
+    "pass": 2019,
+    "checked": 2019
+   },
+   "syndrome": {
+    "pass": 1861,
+    "checked": 1861
+   },
+   "witness": {
+    "pass": 507,
+    "checked": 507
+   },
+   "count": {
+    "pass": 42,
+    "checked": 42
+   },
+   "polarity": {
+    "pass": 158,
+    "checked": 158
+   },
+   "no_hidden_vocab": {
+    "pass": 15821,
+    "checked": 15821
+   },
+   "docs_all_pass": 15821,
+   "docs": 15821,
+   "docs_with_claims": 2019
+  },
+  "temporal_leakage": {
+   "checks": 61290,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.670138888888889,
+    "accuracy": 0.5833333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.5225694444444444,
+    "accuracy": 0.5208333333333334
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.9965277777777778,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.670138888888889,
+   "null_mean": 0.460640625,
+   "null_95": 0.6598090277777778,
+   "p_value": 0.04295704295704296,
+   "p_holm": 0.8161838161838162
+  }
+ },
+ "exposure": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1618,
+    "checked": 1618
+   },
+   "syndrome": {
+    "pass": 1484,
+    "checked": 1484
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 139,
+    "checked": 139
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 15459,
+    "checked": 15459
+   },
+   "docs_all_pass": 15459,
+   "docs": 15459,
+   "docs_with_claims": 1618
+  },
+  "temporal_leakage": {
+   "checks": 57919,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.49826388888888884,
+    "accuracy": 0.5833333333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.5572916666666666,
+    "accuracy": 0.5625
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.49826388888888884,
+   "null_mean": 0.4563541666666666,
+   "null_95": 0.6441840277777778,
+   "p_value": 0.3856143856143856,
+   "p_holm": 1.0
+  }
+ },
+ "hard": {
+  "factual_consistency": {
+   "location": {
+    "pass": 2703,
+    "checked": 2703
+   },
+   "syndrome": {
+    "pass": 2447,
+    "checked": 2447
+   },
+   "witness": {
+    "pass": 999,
+    "checked": 999
+   },
+   "count": {
+    "pass": 24,
+    "checked": 24
+   },
+   "polarity": {
+    "pass": 256,
+    "checked": 256
+   },
+   "no_hidden_vocab": {
+    "pass": 16553,
+    "checked": 16553
+   },
+   "docs_all_pass": 16553,
+   "docs": 16553,
+   "docs_with_claims": 2703
+  },
+  "temporal_leakage": {
+   "checks": 62747,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.5989583333333333,
+    "accuracy": 0.625
+   },
+   "ordinary_bow": {
+    "auc": 0.3298611111111111,
+    "accuracy": 0.375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 0.9791666666666666
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.5989583333333333,
+   "null_mean": 0.46067881944444444,
+   "null_95": 0.6580729166666667,
+   "p_value": 0.12987012987012986,
+   "p_holm": 1.0
+  }
+ },
+ "noise0.5": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 8362,
+    "checked": 8362
+   },
+   "docs_all_pass": 8362,
+   "docs": 8362,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 43791,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.47048611111111116,
+    "accuracy": 0.4791666666666667
+   },
+   "ordinary_bow": {
+    "auc": 0.3958333333333334,
+    "accuracy": 0.4375
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.47048611111111116,
+   "null_mean": 0.4601180555555555,
+   "null_95": 0.6527777777777778,
+   "p_value": 0.4745254745254745,
+   "p_holm": 1.0
+  }
+ },
+ "noise2": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 28641,
+    "checked": 28641
+   },
+   "docs_all_pass": 28641,
+   "docs": 28641,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 75341,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.5069444444444444,
+    "accuracy": 0.4791666666666667
+   },
+   "ordinary_bow": {
+    "auc": 0.6336805555555556,
+    "accuracy": 0.6041666666666666
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.5069444444444444,
+   "null_mean": 0.46305381944444446,
+   "null_95": 0.6650173611111111,
+   "p_value": 0.3726273726273726,
+   "p_holm": 1.0
+  }
+ },
+ "noise3": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1266,
+    "checked": 1266
+   },
+   "syndrome": {
+    "pass": 1132,
+    "checked": 1132
+   },
+   "witness": {
+    "pass": 269,
+    "checked": 269
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 134,
+    "checked": 134
+   },
+   "no_hidden_vocab": {
+    "pass": 42181,
+    "checked": 42181
+   },
+   "docs_all_pass": 42181,
+   "docs": 42181,
+   "docs_with_claims": 1266
+  },
+  "temporal_leakage": {
+   "checks": 87431,
+   "violations": 0,
+   "future_opens_blocked": 1872,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.4652777777777778,
+    "accuracy": 0.4583333333333333
+   },
+   "ordinary_bow": {
+    "auc": 0.5607638888888888,
+    "accuracy": 0.4791666666666667
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.4652777777777778,
+   "null_mean": 0.4580902777777778,
+   "null_95": 0.640625,
+   "p_value": 0.4935064935064935,
+   "p_holm": 1.0
+  }
+ }
+}

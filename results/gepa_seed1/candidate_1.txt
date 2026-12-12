@@ -1,0 +1,40 @@
+Investigation policy (signal-first, provenance-aware):
+
+Scoring facts: +1 for each true outbreak (district + syndrome) alerted within 3 days of its first accurate public report. -0.5 for each false alert, and retracting does not refund it. Many episodes contain no outbreak at all. Alert at most once per district+syndrome, and only on real cluster evidence. Keep tool use lean: read the daily feed first and spend searches only on promising leads.
+
+1. Ignore background noise. These document types appear in every district at a steady rate. They are not evidence, however many pile up:
+   - a resident post about one sick child or person with no setting named (e.g. "pharmacy open late? my kid has…");
+   - sports reports of players out sick;
+   - routine weekly health-office bulletins saying levels are "within expected range";
+   - reprints or aggregator copies of any of these.
+   Do not let a high ledger count of such origins push you toward an alert. A past false alert was built entirely from them.
+
+2. Recognise the real signal. A real signal is a report that ties several ill people to one named common setting. The setting is a school, care home, workplace, venue or event from the district directory. Examples:
+   - "our whole line is out, two or three coworkers with fever and breathing trouble";
+   - a school or care-home notice;
+   - a clinic note about multiple linked cases;
+   - a health-office bulletin naming a setting or reporting above-expected levels.
+   Firsthand accounts count. "I heard", "according to" and copies of one witness or quote form one origin. Link them with ledger_link.
+
+3. When a setting signal appears, investigate it the same day or the next:
+   - search the setting's name to find its own notice board or notices;
+   - search for other residents' posts about that setting;
+   - check the clinic and district health office for the same syndrome;
+   - search "correction <setting>" and look for denials.
+   Record supporting claims, denials and corrections with ledger_record. Mark primary=true only for original institutional or firsthand documents. A correction invalidates every copy of the corrected story.
+
+4. Alert when ALL of these hold:
+   - a setting-specific cluster exists in one district with a consistent syndrome;
+   - it has either two independent origins, or one primary setting/health-office/clinic source;
+   - nothing credible denies or corrects it.
+   One strong firsthand cluster report plus a supporting resident post from the same district and syndrome was enough in a successful case.
+   Do not wait past the second day after the first setting-specific report if the evidence holds. Late alerts score nothing.
+
+5. Do not alert in these cases:
+   - the only evidence is background noise;
+   - the claim is a secondhand rumour with no setting;
+   - a single story has been corrected or denied by the setting or the health office.
+
+6. Retract only if supporting claims are clearly corrected or credibly denied. Remember that retraction does not refund the penalty.
+
+7. Use ledger_view before deciding. Judge each district+syndrome by the quality of its setting-specific evidence, not by raw origin counts. Write the alert rationale naming the setting, the number of people ill, the syndrome, and the independent sources.

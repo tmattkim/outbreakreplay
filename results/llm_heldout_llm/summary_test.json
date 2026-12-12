@@ -1,0 +1,4042 @@
+{
+ "llm_fixed": {
+  "split": "test",
+  "n_episodes": 60,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 60,
+   "n_events": 30,
+   "n_events_no_signal": 0,
+   "timely_recall": 1.0,
+   "any_recall": 1.0,
+   "onset_recall": 1.0,
+   "fa_per_100dd": 3.134920634920635,
+   "false_alerts": 79,
+   "review_requests": 109,
+   "median_delay": 1,
+   "mean_delay": 0.7,
+   "evidence_support": 0.2481651376146789,
+   "evidence_indep_origins": 0.48623853211009177,
+   "retracted_frac": 0.0,
+   "mean_revision_time": null,
+   "tool_calls_per_ep": 65.03333333333333,
+   "docs_opened_per_ep": 51.1,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 72676.63333333333,
+   "llm_tokens_per_ep": 71704.78333333334,
+   "llm_cost_usd": 0.8046387,
+   "llm_calls": 1676,
+   "prompt_tokens": 3366262,
+   "completion_tokens": 936025,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    1.0,
+    1.0
+   ],
+   "fa_per_100dd": [
+    2.380952380952381,
+    3.9285714285714284
+   ]
+  },
+  "negatives_by_family": {
+   "misdated": 11,
+   "rumor": 20,
+   "distant": 6,
+   "seasonal": 11
+  },
+  "per_episode": [
+   {
+    "episode_id": "F02-loud_uncited",
+    "family_type": "carehome_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-sparse",
+    "family_type": "carehome_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-loud",
+    "family_type": "carehome_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 4,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-noisy",
+    "family_type": "carehome_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 4,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 4,
+    "n_false_alerts": 4,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 2,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-quiet",
+    "family_type": "carehome_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-quiet",
+    "family_type": "slowburn_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 2,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-loud",
+    "family_type": "slowburn_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-sparse",
+    "family_type": "slowburn_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-loud_uncited",
+    "family_type": "slowburn_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 3
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 9,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-noisy",
+    "family_type": "slowburn_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 4,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-quiet",
+    "family_type": "school_rash",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-sparse",
+    "family_type": "school_rash",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-loud",
+    "family_type": "school_rash",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-loud_uncited",
+    "family_type": "school_rash",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-noisy",
+    "family_type": "school_rash",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 4,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   }
+  ]
+ },
+ "llm_react": {
+  "split": "test",
+  "n_episodes": 60,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 60,
+   "n_events": 30,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.9333333333333333,
+   "any_recall": 0.9666666666666667,
+   "onset_recall": 0.9333333333333333,
+   "fa_per_100dd": 2.5,
+   "false_alerts": 63,
+   "review_requests": 93,
+   "median_delay": 0,
+   "mean_delay": 0.6206896551724138,
+   "evidence_support": 0.2495135688684076,
+   "evidence_indep_origins": 0.5483870967741935,
+   "retracted_frac": 0.7272727272727273,
+   "mean_revision_time": 2.5833333333333335,
+   "tool_calls_per_ep": 92.21666666666667,
+   "docs_opened_per_ep": 32.18333333333333,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 114472.96666666666,
+   "llm_tokens_per_ep": 274166.76666666666,
+   "llm_cost_usd": 2.1659646,
+   "llm_calls": 2609,
+   "prompt_tokens": 15147596,
+   "completion_tokens": 1302410,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.85,
+    1.0
+   ],
+   "fa_per_100dd": [
+    1.746031746031746,
+    3.3333333333333335
+   ]
+  },
+  "negatives_by_family": {
+   "rumor": 16,
+   "misdated": 11,
+   "distant": 4,
+   "seasonal": 14
+  },
+  "per_episode": [
+   {
+    "episode_id": "F00-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 10,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-loud_uncited",
+    "family_type": "carehome_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-sparse",
+    "family_type": "carehome_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F03-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F02-loud",
+    "family_type": "carehome_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F01-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F02-quiet",
+    "family_type": "carehome_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F01-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F03-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F03-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F03-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F01-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F02-noisy",
+    "family_type": "carehome_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": -1
+     }
+    ],
+    "n_alerts": 4,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 2,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 2,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-quiet",
+    "family_type": "slowburn_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-loud_uncited",
+    "family_type": "slowburn_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F10-sparse",
+    "family_type": "slowburn_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F10-loud",
+    "family_type": "slowburn_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F12-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F07-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F12-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F13-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-noisy",
+    "family_type": "slowburn_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 5,
+    "n_false_alerts": 3,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F18-quiet",
+    "family_type": "school_rash",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F13-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F18-sparse",
+    "family_type": "school_rash",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F13-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-loud",
+    "family_type": "school_rash",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F13-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F17-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F21-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F21-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F18-loud_uncited",
+    "family_type": "school_rash",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F21-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 3
+   },
+   {
+    "episode_id": "F17-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F21-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F18-noisy",
+    "family_type": "school_rash",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 6,
+    "n_false_alerts": 5,
+    "n_retractions": 2
+   }
+  ]
+ },
+ "llm_provenance": {
+  "split": "test",
+  "n_episodes": 60,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 60,
+   "n_events": 30,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.9,
+   "any_recall": 0.9666666666666667,
+   "onset_recall": 0.9,
+   "fa_per_100dd": 2.142857142857143,
+   "false_alerts": 54,
+   "review_requests": 83,
+   "median_delay": 1,
+   "mean_delay": 1.2413793103448276,
+   "evidence_support": 0.28270223752151463,
+   "evidence_indep_origins": 0.7710843373493976,
+   "retracted_frac": 0.4,
+   "mean_revision_time": 0.8333333333333334,
+   "tool_calls_per_ep": 135.55,
+   "docs_opened_per_ep": 74.35,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 128907.66666666667,
+   "llm_tokens_per_ep": 637662.1,
+   "llm_cost_usd": 5.109909,
+   "llm_calls": 4051,
+   "prompt_tokens": 35049885,
+   "completion_tokens": 3209841,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.825,
+    0.975
+   ],
+   "fa_per_100dd": [
+    1.6666666666666667,
+    2.738095238095238
+   ]
+  },
+  "negatives_by_family": {
+   "misdated": 7,
+   "rumor": 13,
+   "distant": 4,
+   "seasonal": 11
+  },
+  "per_episode": [
+   {
+    "episode_id": "F02-loud_uncited",
+    "family_type": "carehome_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 10,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-sparse",
+    "family_type": "carehome_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 3
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-loud",
+    "family_type": "carehome_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F01-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F00-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F01-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F01-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-noisy",
+    "family_type": "carehome_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 5,
+    "n_false_alerts": 4,
+    "n_retractions": 4
+   },
+   {
+    "episode_id": "F02-quiet",
+    "family_type": "carehome_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-sparse",
+    "family_type": "slowburn_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F10-loud",
+    "family_type": "slowburn_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-loud_uncited",
+    "family_type": "slowburn_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 2,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F07-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 3
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 12,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F10-quiet",
+    "family_type": "slowburn_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F10-noisy",
+    "family_type": "slowburn_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F18-quiet",
+    "family_type": "school_rash",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-loud",
+    "family_type": "school_rash",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F18-loud_uncited",
+    "family_type": "school_rash",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F17-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F21-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F18-noisy",
+    "family_type": "school_rash",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F18-sparse",
+    "family_type": "school_rash",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F17-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 4,
+    "n_false_alerts": 4,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F21-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F21-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   }
+  ]
+ },
+ "llm_provenance_gepa": {
+  "split": "test",
+  "n_episodes": 60,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 60,
+   "n_events": 30,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.7333333333333333,
+   "any_recall": 0.9666666666666667,
+   "onset_recall": 0.7333333333333333,
+   "fa_per_100dd": 0.07936507936507936,
+   "false_alerts": 2,
+   "review_requests": 31,
+   "median_delay": 1,
+   "mean_delay": 2.103448275862069,
+   "evidence_support": 0.9354838709677419,
+   "evidence_indep_origins": 1.903225806451613,
+   "retracted_frac": 0.5,
+   "mean_revision_time": 0.0,
+   "tool_calls_per_ep": 54.96666666666667,
+   "docs_opened_per_ep": 9.016666666666667,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 87347.01666666666,
+   "llm_tokens_per_ep": 295144.73333333334,
+   "llm_cost_usd": 2.1679884,
+   "llm_calls": 2466,
+   "prompt_tokens": 16715884,
+   "completion_tokens": 992800,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.56,
+    0.9
+   ],
+   "fa_per_100dd": [
+    0.0,
+    0.1984126984126984
+   ]
+  },
+  "negatives_by_family": {
+   "misdated": 0,
+   "rumor": 1,
+   "distant": 0,
+   "seasonal": 0
+  },
+  "per_episode": [
+   {
+    "episode_id": "F03-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-loud_uncited",
+    "family_type": "carehome_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 10,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F01-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-quiet",
+    "family_type": "carehome_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-loud",
+    "family_type": "carehome_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-sparse",
+    "family_type": "carehome_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 3
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F03-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F02-noisy",
+    "family_type": "carehome_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F02-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 4,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F00-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F00-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 9,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 4
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F07-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-loud",
+    "family_type": "slowburn_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-loud",
+    "family_type": "school_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-sparse",
+    "family_type": "slowburn_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 3,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-loud_uncited",
+    "family_type": "slowburn_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 9,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 4,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-quiet",
+    "family_type": "slowburn_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 10,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 6
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F04-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F04-E1",
+      "has_signal": true,
+      "first_signal_day": 2,
+      "onset_day": 2,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 3
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-loud_uncited",
+    "family_type": "school_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F13-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-sparse",
+    "family_type": "school_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 12,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-quiet",
+    "family_type": "school_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 12,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F10-noisy",
+    "family_type": "slowburn_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F10-E1",
+      "has_signal": true,
+      "first_signal_day": 4,
+      "onset_day": 3,
+      "detected": true,
+      "first_alert_day": 9,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 5
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-quiet",
+    "family_type": "rumor",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F12-noisy",
+    "family_type": "school_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F12-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 7,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud",
+    "family_type": "rumor",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-sparse",
+    "family_type": "rumor",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-quiet",
+    "family_type": "seasonal",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-loud_uncited",
+    "family_type": "rumor",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-loud",
+    "family_type": "seasonal",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-loud_uncited",
+    "family_type": "seasonal",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-quiet",
+    "family_type": "school_rash",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-sparse",
+    "family_type": "seasonal",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F17-noisy",
+    "family_type": "rumor",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F18-loud",
+    "family_type": "school_rash",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 5,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-loud_uncited",
+    "family_type": "school_rash",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-noisy",
+    "family_type": "school_rash",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 5,
+      "onset_day": 5,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F21-noisy",
+    "family_type": "seasonal",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F18-sparse",
+    "family_type": "school_rash",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F18-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 5,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   }
+  ]
+ }
+}

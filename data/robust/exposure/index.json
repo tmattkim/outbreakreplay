@@ -1,0 +1,914 @@
+[
+ {
+  "episode_id": "S4101F00-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 331,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F01-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 326,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F02-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 313,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F03-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 313,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F04-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 319,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F05-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 330,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F06-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 326,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F07-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 318,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F08-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 330,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F09-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 327,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F10-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 324,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F11-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 319,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F12-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 313,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F13-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 328,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F14-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 318,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F15-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 325,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F16-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 320,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F17-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 311,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F18-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 322,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F19-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 331,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F20-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 321,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F21-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 322,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F22-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 325,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4101F23-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4101F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 324,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F00-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 316,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F01-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 326,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F02-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 325,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F03-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 311,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F04-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 326,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F05-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 319,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F06-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 318,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F07-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 315,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F08-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 313,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F09-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 323,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F10-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 337,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F11-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 324,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F12-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 321,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F13-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 332,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F14-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 320,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F15-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 329,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F16-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 315,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F17-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 310,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F18-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 326,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F19-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 324,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F20-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 326,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F21-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 325,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F22-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 329,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ },
+ {
+  "episode_id": "S4202F23-c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "family_id": "S4202F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "c1-3_cite0.6_ch1.0_n1.0_xexposure",
+  "split": "test",
+  "n_docs": 313,
+  "params": {
+   "copies": [
+    1,
+    3
+   ],
+   "cite_prob": 0.6,
+   "channel_prob": 1.0,
+   "noise": 1.0,
+   "extra_distractor": "exposure"
+  }
+ }
+]

@@ -1,0 +1,104 @@
+{
+ "template": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1375,
+    "checked": 1375
+   },
+   "syndrome": {
+    "pass": 1232,
+    "checked": 1232
+   },
+   "witness": {
+    "pass": 341,
+    "checked": 341
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 143,
+    "checked": 143
+   },
+   "no_hidden_vocab": {
+    "pass": 20130,
+    "checked": 20130
+   },
+   "docs_all_pass": 20130,
+   "docs": 20130,
+   "docs_with_claims": 1375
+  },
+  "temporal_leakage": {
+   "checks": 72369,
+   "violations": 0,
+   "future_opens_blocked": 2340,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.21333333333333332,
+    "accuracy": 0.3
+   },
+   "ordinary_bow": {
+    "auc": 0.10444444444444445,
+    "accuracy": 0.23333333333333334
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.9,
+    "accuracy": 0.7833333333333333
+   }
+  }
+ },
+ "llm_rendered": {
+  "factual_consistency": {
+   "location": {
+    "pass": 1375,
+    "checked": 1375
+   },
+   "syndrome": {
+    "pass": 1215,
+    "checked": 1232
+   },
+   "witness": {
+    "pass": 341,
+    "checked": 341
+   },
+   "count": {
+    "pass": 43,
+    "checked": 43
+   },
+   "polarity": {
+    "pass": 142,
+    "checked": 143
+   },
+   "no_hidden_vocab": {
+    "pass": 20130,
+    "checked": 20130
+   },
+   "docs_all_pass": 20112,
+   "docs": 20130,
+   "docs_with_claims": 1375
+  },
+  "temporal_leakage": {
+   "checks": 72269,
+   "violations": 0,
+   "future_opens_blocked": 2340,
+   "hidden_field_violations": 0
+  },
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.21777777777777776,
+    "accuracy": 0.3
+   },
+   "ordinary_bow": {
+    "auc": 0.11222222222222221,
+    "accuracy": 0.15
+   },
+   "claim_bow_positive_control": {
+    "auc": 0.73,
+    "accuracy": 0.6
+   }
+  }
+ }
+}

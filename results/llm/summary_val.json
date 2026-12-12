@@ -1,0 +1,1474 @@
+{
+ "llm_fixed": {
+  "split": "val",
+  "n_episodes": 20,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 20,
+   "n_events": 10,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.9,
+   "any_recall": 0.9,
+   "onset_recall": 0.9,
+   "fa_per_100dd": 3.2142857142857144,
+   "false_alerts": 27,
+   "review_requests": 36,
+   "median_delay": 0,
+   "mean_delay": 0.6666666666666666,
+   "evidence_support": 0.2013888888888889,
+   "evidence_indep_origins": 0.5,
+   "retracted_frac": 0.0,
+   "mean_revision_time": null,
+   "tool_calls_per_ep": 62.6,
+   "docs_opened_per_ep": 48.7,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 58647.9,
+   "llm_tokens_per_ep": 67638.75,
+   "llm_cost_usd": 0.26026669999999996,
+   "llm_calls": 558,
+   "prompt_tokens": 1040302,
+   "completion_tokens": 312473,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.0,
+    1.0
+   ],
+   "fa_per_100dd": [
+    2.5,
+    4.285714285714286
+   ]
+  },
+  "negatives_by_family": {
+   "misdated": 10,
+   "distant": 5
+  },
+  "per_episode": [
+   {
+    "episode_id": "F19-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-quiet",
+    "family_type": "workplace_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-loud",
+    "family_type": "workplace_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-sparse",
+    "family_type": "workplace_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-loud_uncited",
+    "family_type": "workplace_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 4,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-noisy",
+    "family_type": "workplace_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 4,
+    "n_false_alerts": 4,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 4,
+    "n_false_alerts": 4,
+    "n_retractions": 0
+   }
+  ]
+ },
+ "llm_react": {
+  "split": "val",
+  "n_episodes": 20,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 20,
+   "n_events": 10,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.9,
+   "any_recall": 0.9,
+   "onset_recall": 0.9,
+   "fa_per_100dd": 2.738095238095238,
+   "false_alerts": 23,
+   "review_requests": 32,
+   "median_delay": 0,
+   "mean_delay": 0.4444444444444444,
+   "evidence_support": 0.19947916666666668,
+   "evidence_indep_origins": 0.46875,
+   "retracted_frac": 0.7777777777777778,
+   "mean_revision_time": 1.7142857142857142,
+   "tool_calls_per_ep": 83.3,
+   "docs_opened_per_ep": 23.0,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 91852.1,
+   "llm_tokens_per_ep": 243264.45,
+   "llm_cost_usd": 0.6547681,
+   "llm_calls": 816,
+   "prompt_tokens": 4444691,
+   "completion_tokens": 420598,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.0,
+    1.0
+   ],
+   "fa_per_100dd": [
+    1.6666666666666667,
+    3.5714285714285716
+   ]
+  },
+  "negatives_by_family": {
+   "misdated": 7,
+   "distant": 8
+  },
+  "per_episode": [
+   {
+    "episode_id": "F08-quiet",
+    "family_type": "workplace_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F23-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-sparse",
+    "family_type": "workplace_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-loud",
+    "family_type": "workplace_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-loud_uncited",
+    "family_type": "workplace_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F16-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F19-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F19-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F08-noisy",
+    "family_type": "workplace_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 5,
+    "n_false_alerts": 5,
+    "n_retractions": 4
+   },
+   {
+    "episode_id": "F16-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F16-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F23-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F23-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 6,
+    "n_false_alerts": 6,
+    "n_retractions": 0
+   }
+  ]
+ },
+ "llm_provenance": {
+  "split": "val",
+  "n_episodes": 20,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 20,
+   "n_events": 10,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.6,
+   "any_recall": 0.7,
+   "onset_recall": 0.6,
+   "fa_per_100dd": 3.4523809523809526,
+   "false_alerts": 29,
+   "review_requests": 36,
+   "median_delay": 1,
+   "mean_delay": 1.0,
+   "evidence_support": 0.1574074074074074,
+   "evidence_indep_origins": 0.4166666666666667,
+   "retracted_frac": 0.6666666666666666,
+   "mean_revision_time": 0.5,
+   "tool_calls_per_ep": 140.0,
+   "docs_opened_per_ep": 66.7,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 115203.45,
+   "llm_tokens_per_ep": 0.0,
+   "llm_cost_usd": 0,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.0,
+    0.8
+   ],
+   "fa_per_100dd": [
+    2.619047619047619,
+    4.404761904761905
+   ]
+  },
+  "negatives_by_family": {
+   "misdated": 5,
+   "distant": 7
+  },
+  "per_episode": [
+   {
+    "episode_id": "F19-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-loud_uncited",
+    "family_type": "workplace_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 10,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 4
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-quiet",
+    "family_type": "workplace_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 2,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F23-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F19-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F16-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F19-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 1,
+    "n_false_alerts": 1,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 2
+   },
+   {
+    "episode_id": "F08-loud",
+    "family_type": "workplace_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F08-sparse",
+    "family_type": "workplace_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": false,
+      "first_alert_day": null,
+      "timely": false,
+      "onset_timely": false,
+      "delay": null
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 3,
+    "n_false_alerts": 2,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F08-noisy",
+    "family_type": "workplace_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 5,
+    "n_false_alerts": 4,
+    "n_retractions": 3
+   },
+   {
+    "episode_id": "F16-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 2,
+    "n_false_alerts": 1,
+    "n_retractions": 1
+   },
+   {
+    "episode_id": "F23-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 3,
+    "n_false_alerts": 3,
+    "n_retractions": 1
+   }
+  ]
+ },
+ "llm_provenance_gepa": {
+  "split": "val",
+  "n_episodes": 20,
+  "model": "anthropic/claude-haiku-5.5",
+  "test": {
+   "n_episodes": 20,
+   "n_events": 10,
+   "n_events_no_signal": 0,
+   "timely_recall": 0.9,
+   "any_recall": 1.0,
+   "onset_recall": 0.9,
+   "fa_per_100dd": 0.0,
+   "false_alerts": 0,
+   "review_requests": 10,
+   "median_delay": 1,
+   "mean_delay": 1.4,
+   "evidence_support": 1.0,
+   "evidence_indep_origins": 1.9,
+   "retracted_frac": null,
+   "mean_revision_time": null,
+   "tool_calls_per_ep": 46.9,
+   "docs_opened_per_ep": 5.8,
+   "docs_crawled_per_ep": 0.0,
+   "chars_read_per_ep": 69799.3,
+   "llm_tokens_per_ep": 0.0,
+   "llm_cost_usd": 0,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "invalid_actions": 0
+  },
+  "ci95": {
+   "timely_recall": [
+    0.0,
+    1.0
+   ],
+   "fa_per_100dd": [
+    0.0,
+    0.0
+   ]
+  },
+  "negatives_by_family": {
+   "distant": 0,
+   "misdated": 0
+  },
+  "per_episode": [
+   {
+    "episode_id": "F08-loud",
+    "family_type": "workplace_resp",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-loud",
+    "family_type": "distant",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-loud_uncited",
+    "family_type": "distant",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-quiet",
+    "family_type": "misdated",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-sparse",
+    "family_type": "misdated",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-quiet",
+    "family_type": "workplace_resp",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-quiet",
+    "family_type": "distant",
+    "variant": "quiet",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-sparse",
+    "family_type": "workplace_resp",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-sparse",
+    "family_type": "venue_gi",
+    "variant": "sparse",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-sparse",
+    "family_type": "distant",
+    "variant": "sparse",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-loud",
+    "family_type": "misdated",
+    "variant": "loud",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F23-noisy",
+    "family_type": "distant",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-loud_uncited",
+    "family_type": "venue_gi",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 8,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-noisy",
+    "family_type": "misdated",
+    "variant": "noisy",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-noisy",
+    "family_type": "workplace_resp",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 1
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F19-loud_uncited",
+    "family_type": "misdated",
+    "variant": "loud_uncited",
+    "label": "negative",
+    "events": [],
+    "n_alerts": 0,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-loud",
+    "family_type": "venue_gi",
+    "variant": "loud",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 6,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F08-loud_uncited",
+    "family_type": "workplace_resp",
+    "variant": "loud_uncited",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F08-E1",
+      "has_signal": true,
+      "first_signal_day": 6,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 10,
+      "timely": false,
+      "onset_timely": false,
+      "delay": 4
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-quiet",
+    "family_type": "venue_gi",
+    "variant": "quiet",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 7,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 0
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   },
+   {
+    "episode_id": "F16-noisy",
+    "family_type": "venue_gi",
+    "variant": "noisy",
+    "label": "positive",
+    "events": [
+     {
+      "event_id": "F16-E1",
+      "has_signal": true,
+      "first_signal_day": 7,
+      "onset_day": 6,
+      "detected": true,
+      "first_alert_day": 9,
+      "timely": true,
+      "onset_timely": true,
+      "delay": 2
+     }
+    ],
+    "n_alerts": 1,
+    "n_false_alerts": 0,
+    "n_retractions": 0
+   }
+  ]
+ }
+}

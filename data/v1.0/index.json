@@ -1,0 +1,1082 @@
+[
+ {
+  "episode_id": "F00-quiet",
+  "family_id": "F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 293
+ },
+ {
+  "episode_id": "F00-loud",
+  "family_id": "F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 333
+ },
+ {
+  "episode_id": "F00-loud_uncited",
+  "family_id": "F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 314
+ },
+ {
+  "episode_id": "F00-sparse",
+  "family_id": "F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 252
+ },
+ {
+  "episode_id": "F00-noisy",
+  "family_id": "F00",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 489
+ },
+ {
+  "episode_id": "F01-quiet",
+  "family_id": "F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 294
+ },
+ {
+  "episode_id": "F01-loud",
+  "family_id": "F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 327
+ },
+ {
+  "episode_id": "F01-loud_uncited",
+  "family_id": "F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 309
+ },
+ {
+  "episode_id": "F01-sparse",
+  "family_id": "F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 221
+ },
+ {
+  "episode_id": "F01-noisy",
+  "family_id": "F01",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 466
+ },
+ {
+  "episode_id": "F02-quiet",
+  "family_id": "F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 291
+ },
+ {
+  "episode_id": "F02-loud",
+  "family_id": "F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 312
+ },
+ {
+  "episode_id": "F02-loud_uncited",
+  "family_id": "F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 310
+ },
+ {
+  "episode_id": "F02-sparse",
+  "family_id": "F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 244
+ },
+ {
+  "episode_id": "F02-noisy",
+  "family_id": "F02",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 488
+ },
+ {
+  "episode_id": "F03-quiet",
+  "family_id": "F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 298
+ },
+ {
+  "episode_id": "F03-loud",
+  "family_id": "F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 320
+ },
+ {
+  "episode_id": "F03-loud_uncited",
+  "family_id": "F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 307
+ },
+ {
+  "episode_id": "F03-sparse",
+  "family_id": "F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 250
+ },
+ {
+  "episode_id": "F03-noisy",
+  "family_id": "F03",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 486
+ },
+ {
+  "episode_id": "F04-quiet",
+  "family_id": "F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 303
+ },
+ {
+  "episode_id": "F04-loud",
+  "family_id": "F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 318
+ },
+ {
+  "episode_id": "F04-loud_uncited",
+  "family_id": "F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 309
+ },
+ {
+  "episode_id": "F04-sparse",
+  "family_id": "F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 253
+ },
+ {
+  "episode_id": "F04-noisy",
+  "family_id": "F04",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 503
+ },
+ {
+  "episode_id": "F05-quiet",
+  "family_id": "F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 315
+ },
+ {
+  "episode_id": "F05-loud",
+  "family_id": "F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 316
+ },
+ {
+  "episode_id": "F05-loud_uncited",
+  "family_id": "F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 312
+ },
+ {
+  "episode_id": "F05-sparse",
+  "family_id": "F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 262
+ },
+ {
+  "episode_id": "F05-noisy",
+  "family_id": "F05",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 496
+ },
+ {
+  "episode_id": "F06-quiet",
+  "family_id": "F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 305
+ },
+ {
+  "episode_id": "F06-loud",
+  "family_id": "F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 325
+ },
+ {
+  "episode_id": "F06-loud_uncited",
+  "family_id": "F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 326
+ },
+ {
+  "episode_id": "F06-sparse",
+  "family_id": "F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 247
+ },
+ {
+  "episode_id": "F06-noisy",
+  "family_id": "F06",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 493
+ },
+ {
+  "episode_id": "F07-quiet",
+  "family_id": "F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 291
+ },
+ {
+  "episode_id": "F07-loud",
+  "family_id": "F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 325
+ },
+ {
+  "episode_id": "F07-loud_uncited",
+  "family_id": "F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 313
+ },
+ {
+  "episode_id": "F07-sparse",
+  "family_id": "F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 257
+ },
+ {
+  "episode_id": "F07-noisy",
+  "family_id": "F07",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 494
+ },
+ {
+  "episode_id": "F08-quiet",
+  "family_id": "F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "val",
+  "n_docs": 304
+ },
+ {
+  "episode_id": "F08-loud",
+  "family_id": "F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "loud",
+  "split": "val",
+  "n_docs": 325
+ },
+ {
+  "episode_id": "F08-loud_uncited",
+  "family_id": "F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "val",
+  "n_docs": 319
+ },
+ {
+  "episode_id": "F08-sparse",
+  "family_id": "F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "val",
+  "n_docs": 237
+ },
+ {
+  "episode_id": "F08-noisy",
+  "family_id": "F08",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "val",
+  "n_docs": 483
+ },
+ {
+  "episode_id": "F09-quiet",
+  "family_id": "F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 282
+ },
+ {
+  "episode_id": "F09-loud",
+  "family_id": "F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 335
+ },
+ {
+  "episode_id": "F09-loud_uncited",
+  "family_id": "F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 321
+ },
+ {
+  "episode_id": "F09-sparse",
+  "family_id": "F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 220
+ },
+ {
+  "episode_id": "F09-noisy",
+  "family_id": "F09",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 494
+ },
+ {
+  "episode_id": "F10-quiet",
+  "family_id": "F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 301
+ },
+ {
+  "episode_id": "F10-loud",
+  "family_id": "F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 320
+ },
+ {
+  "episode_id": "F10-loud_uncited",
+  "family_id": "F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 311
+ },
+ {
+  "episode_id": "F10-sparse",
+  "family_id": "F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 247
+ },
+ {
+  "episode_id": "F10-noisy",
+  "family_id": "F10",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 479
+ },
+ {
+  "episode_id": "F11-quiet",
+  "family_id": "F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 298
+ },
+ {
+  "episode_id": "F11-loud",
+  "family_id": "F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 306
+ },
+ {
+  "episode_id": "F11-loud_uncited",
+  "family_id": "F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 319
+ },
+ {
+  "episode_id": "F11-sparse",
+  "family_id": "F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 245
+ },
+ {
+  "episode_id": "F11-noisy",
+  "family_id": "F11",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 497
+ },
+ {
+  "episode_id": "F12-quiet",
+  "family_id": "F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 307
+ },
+ {
+  "episode_id": "F12-loud",
+  "family_id": "F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 301
+ },
+ {
+  "episode_id": "F12-loud_uncited",
+  "family_id": "F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 331
+ },
+ {
+  "episode_id": "F12-sparse",
+  "family_id": "F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 250
+ },
+ {
+  "episode_id": "F12-noisy",
+  "family_id": "F12",
+  "family_type": "school_gi",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 486
+ },
+ {
+  "episode_id": "F13-quiet",
+  "family_id": "F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 295
+ },
+ {
+  "episode_id": "F13-loud",
+  "family_id": "F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 328
+ },
+ {
+  "episode_id": "F13-loud_uncited",
+  "family_id": "F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 332
+ },
+ {
+  "episode_id": "F13-sparse",
+  "family_id": "F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 244
+ },
+ {
+  "episode_id": "F13-noisy",
+  "family_id": "F13",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 489
+ },
+ {
+  "episode_id": "F14-quiet",
+  "family_id": "F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 307
+ },
+ {
+  "episode_id": "F14-loud",
+  "family_id": "F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 318
+ },
+ {
+  "episode_id": "F14-loud_uncited",
+  "family_id": "F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 327
+ },
+ {
+  "episode_id": "F14-sparse",
+  "family_id": "F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 246
+ },
+ {
+  "episode_id": "F14-noisy",
+  "family_id": "F14",
+  "family_type": "carehome_resp",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 482
+ },
+ {
+  "episode_id": "F15-quiet",
+  "family_id": "F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 303
+ },
+ {
+  "episode_id": "F15-loud",
+  "family_id": "F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 331
+ },
+ {
+  "episode_id": "F15-loud_uncited",
+  "family_id": "F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 320
+ },
+ {
+  "episode_id": "F15-sparse",
+  "family_id": "F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 240
+ },
+ {
+  "episode_id": "F15-noisy",
+  "family_id": "F15",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 467
+ },
+ {
+  "episode_id": "F16-quiet",
+  "family_id": "F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "val",
+  "n_docs": 308
+ },
+ {
+  "episode_id": "F16-loud",
+  "family_id": "F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "loud",
+  "split": "val",
+  "n_docs": 324
+ },
+ {
+  "episode_id": "F16-loud_uncited",
+  "family_id": "F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "val",
+  "n_docs": 325
+ },
+ {
+  "episode_id": "F16-sparse",
+  "family_id": "F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "val",
+  "n_docs": 247
+ },
+ {
+  "episode_id": "F16-noisy",
+  "family_id": "F16",
+  "family_type": "venue_gi",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "val",
+  "n_docs": 488
+ },
+ {
+  "episode_id": "F17-quiet",
+  "family_id": "F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 308
+ },
+ {
+  "episode_id": "F17-loud",
+  "family_id": "F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 316
+ },
+ {
+  "episode_id": "F17-loud_uncited",
+  "family_id": "F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 328
+ },
+ {
+  "episode_id": "F17-sparse",
+  "family_id": "F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 231
+ },
+ {
+  "episode_id": "F17-noisy",
+  "family_id": "F17",
+  "family_type": "rumor",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 487
+ },
+ {
+  "episode_id": "F18-quiet",
+  "family_id": "F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 298
+ },
+ {
+  "episode_id": "F18-loud",
+  "family_id": "F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 319
+ },
+ {
+  "episode_id": "F18-loud_uncited",
+  "family_id": "F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 311
+ },
+ {
+  "episode_id": "F18-sparse",
+  "family_id": "F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 253
+ },
+ {
+  "episode_id": "F18-noisy",
+  "family_id": "F18",
+  "family_type": "school_rash",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 481
+ },
+ {
+  "episode_id": "F19-quiet",
+  "family_id": "F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "val",
+  "n_docs": 300
+ },
+ {
+  "episode_id": "F19-loud",
+  "family_id": "F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "loud",
+  "split": "val",
+  "n_docs": 332
+ },
+ {
+  "episode_id": "F19-loud_uncited",
+  "family_id": "F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "val",
+  "n_docs": 318
+ },
+ {
+  "episode_id": "F19-sparse",
+  "family_id": "F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "val",
+  "n_docs": 255
+ },
+ {
+  "episode_id": "F19-noisy",
+  "family_id": "F19",
+  "family_type": "misdated",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "val",
+  "n_docs": 481
+ },
+ {
+  "episode_id": "F20-quiet",
+  "family_id": "F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 313
+ },
+ {
+  "episode_id": "F20-loud",
+  "family_id": "F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 329
+ },
+ {
+  "episode_id": "F20-loud_uncited",
+  "family_id": "F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 316
+ },
+ {
+  "episode_id": "F20-sparse",
+  "family_id": "F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 255
+ },
+ {
+  "episode_id": "F20-noisy",
+  "family_id": "F20",
+  "family_type": "workplace_resp",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 486
+ },
+ {
+  "episode_id": "F21-quiet",
+  "family_id": "F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "test",
+  "n_docs": 300
+ },
+ {
+  "episode_id": "F21-loud",
+  "family_id": "F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "loud",
+  "split": "test",
+  "n_docs": 330
+ },
+ {
+  "episode_id": "F21-loud_uncited",
+  "family_id": "F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "test",
+  "n_docs": 315
+ },
+ {
+  "episode_id": "F21-sparse",
+  "family_id": "F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "test",
+  "n_docs": 245
+ },
+ {
+  "episode_id": "F21-noisy",
+  "family_id": "F21",
+  "family_type": "seasonal",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "test",
+  "n_docs": 473
+ },
+ {
+  "episode_id": "F22-quiet",
+  "family_id": "F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "quiet",
+  "split": "dev",
+  "n_docs": 295
+ },
+ {
+  "episode_id": "F22-loud",
+  "family_id": "F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "loud",
+  "split": "dev",
+  "n_docs": 317
+ },
+ {
+  "episode_id": "F22-loud_uncited",
+  "family_id": "F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "loud_uncited",
+  "split": "dev",
+  "n_docs": 317
+ },
+ {
+  "episode_id": "F22-sparse",
+  "family_id": "F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "sparse",
+  "split": "dev",
+  "n_docs": 242
+ },
+ {
+  "episode_id": "F22-noisy",
+  "family_id": "F22",
+  "family_type": "slowburn_gi",
+  "label": "positive",
+  "variant": "noisy",
+  "split": "dev",
+  "n_docs": 470
+ },
+ {
+  "episode_id": "F23-quiet",
+  "family_id": "F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "quiet",
+  "split": "val",
+  "n_docs": 310
+ },
+ {
+  "episode_id": "F23-loud",
+  "family_id": "F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "loud",
+  "split": "val",
+  "n_docs": 315
+ },
+ {
+  "episode_id": "F23-loud_uncited",
+  "family_id": "F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "loud_uncited",
+  "split": "val",
+  "n_docs": 318
+ },
+ {
+  "episode_id": "F23-sparse",
+  "family_id": "F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "sparse",
+  "split": "val",
+  "n_docs": 238
+ },
+ {
+  "episode_id": "F23-noisy",
+  "family_id": "F23",
+  "family_type": "distant",
+  "label": "negative",
+  "variant": "noisy",
+  "split": "val",
+  "n_docs": 494
+ }
+]

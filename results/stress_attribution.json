@@ -1,0 +1,53 @@
+{
+ "n_episodes": 48,
+ "systems": {
+  "keyword_count": {
+   "n_episodes": 48,
+   "fa_on_cluster": 29,
+   "fa_elsewhere": 22,
+   "episodes_alerting_on_cluster": 29
+  },
+  "pipeline": {
+   "n_episodes": 48,
+   "fa_on_cluster": 48,
+   "fa_elsewhere": 12,
+   "episodes_alerting_on_cluster": 48
+  },
+  "fixed_workflow": {
+   "n_episodes": 48,
+   "fa_on_cluster": 9,
+   "fa_elsewhere": 11,
+   "episodes_alerting_on_cluster": 9
+  },
+  "provenance": {
+   "n_episodes": 48,
+   "fa_on_cluster": 48,
+   "fa_elsewhere": 1,
+   "episodes_alerting_on_cluster": 48
+  },
+  "llm_fixed": {
+   "n_episodes": 48,
+   "fa_on_cluster": 12,
+   "fa_elsewhere": 46,
+   "episodes_alerting_on_cluster": 12
+  },
+  "llm_react": {
+   "n_episodes": 48,
+   "fa_on_cluster": 3,
+   "fa_elsewhere": 31,
+   "episodes_alerting_on_cluster": 3
+  },
+  "llm_provenance": {
+   "n_episodes": 48,
+   "fa_on_cluster": 3,
+   "fa_elsewhere": 41,
+   "episodes_alerting_on_cluster": 3
+  },
+  "llm_provenance_gepa": {
+   "n_episodes": 48,
+   "fa_on_cluster": 1,
+   "fa_elsewhere": 0,
+   "episodes_alerting_on_cluster": 1
+  }
+ }
+}

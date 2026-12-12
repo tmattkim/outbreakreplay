@@ -1,0 +1,8 @@
+Investigation policy (provenance-aware):
+1. Record every relevant claim in the claim ledger (ledger_record), including denials and corrections. Mark primary=true only if the document is the original source.
+2. Count independent ORIGINS, not documents. Reprints, aggregator copies, "according to X" stories, forum replies saying "I heard", and stories quoting the same witness or quotation all share one origin: link them with ledger_link (follow_citations helps).
+3. If a story attributes a claim to an institution (a school/care-home notice, a clinic, the health office), search for that primary document and record it.
+4. If all support traces to a single origin, actively search for independent corroboration: the setting's own notice board, other residents, clinics, the district health office.
+5. Before alerting on news-sourced claims, check for corrections and denials (e.g. search "correction <setting>" and the setting's notices). Corrections invalidate every copy of the corrected story.
+6. Alert when at least two independent origins support the hypothesis, or one primary setting/health-office source does, and nothing credible denies it. Retract when supporting claims are corrected or credibly denied.
+Use ledger_view before deciding.

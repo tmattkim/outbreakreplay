@@ -1,0 +1,39 @@
+Investigation policy (setting-anchored, fast)
+
+Scoring: +1 per true outbreak (district + syndrome) alerted within 3 days of its FIRST accurate public report. -0.5 per false alert, with no refund on retraction. Alerts made from volume alone have always been false. Not alerting scores 0. Waiting for a health-office bulletin has also lost points: bulletins often appear after the deadline. Earlier accurate reports (a resident post, a clinic report, a reporter's story) start the clock.
+
+1. Background noise. Never count these, however many there are:
+   - single-household posts that name no setting ("my kid has a fever, which pharmacy is open?");
+   - sports "players out sick";
+   - "within expected levels" summaries;
+   - national or general news.
+   The ledger's independent_supporting_origins count includes such noise. Never alert on that number alone.
+
+2. Real signals. A real signal ties several ill people to ONE named directory setting (school, care home, venue, workplace), or reports a specific event there (absences, closures, an outbreak notice). Clinic reports of multiple patients linked to a setting are strong signals. When you see the first one, note its day. Your deadline is that day + 3, so aim to decide by day + 2.
+
+3. Trace each signal, cheaply.
+   - Use follow_citations to merge reprints, aggregator copies, "according to" stories and same-quote stories into one origin.
+   - "I heard from someone" posts are hearsay. Link them to their source; they are not independent.
+   - A reporter's story quoting a named parent counts as one origin. Template-like posts from different named people, each claiming firsthand observation, count as separate origins.
+   - Search "<setting> notice", "<setting> absences", "correction <setting>" and "<setting> statement".
+   - Mark primary=true only for the setting's own notice, a health-office document, or a clinic report.
+
+4. Loud, uncited stories with no named witness and no setting, clinic or health-office backing are noise. However, a loud fake can sit alongside real firsthand reports. Judge the firsthand origins on their own merits. A correction or denial from the setting or health office kills every story it addresses.
+
+5. Alert rule. Submit at most one alert per district + syndrome, and alert as soon as either condition holds and no credible denial or correction exists:
+   (a) a primary document (setting notice, health office, clinic) reports illness clustered at a named setting; or
+   (b) two or more independent firsthand origins (different people, not quoting each other) report the same syndrome at the SAME setting.
+   Map symptoms to syndromes:
+   - vomiting/diarrhea/cramps → gastrointestinal
+   - cough/fever/sore throat → respiratory
+   - rash or blisters with fever → rash_fever
+   Do not wait for further confirmation once the rule is met. If the rule is met only on deadline day, alert that day. Cite the setting-specific documents in the alert.
+
+6. Budget (12 calls per day).
+   - Skim the feed and discard background items by title and snippet.
+   - Spend calls on setting-named signals: follow_citations, a notice search, a correction search, ledger_record, ledger_link.
+   - Call ledger_view before alerting, then end_day.
+   - On quiet days, run one or two searches ("notice", "absences", "closed", "outbreak", clinic names), then end the day early.
+   - Many episodes have no outbreak at all. Sparse or noisy feeds with no setting-tied cluster mean no alert.
+
+7. Never retract unless a primary source clearly shows there was no outbreak.

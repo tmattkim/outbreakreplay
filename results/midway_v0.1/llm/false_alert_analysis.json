@@ -1,0 +1,13 @@
+{
+ "llm_react": {
+  "fa": 68,
+  "no_storyline_evidence": 35,
+  "cites_routine_bulletin": 9
+ },
+ "llm_provenance": {
+  "fa": 74,
+  "no_storyline_evidence": 64,
+  "cites_routine_bulletin": 30,
+  "policy_satisfied_in_own_ledger": 72
+ }
+}

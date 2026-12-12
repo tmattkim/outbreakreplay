@@ -1,0 +1,675 @@
+{
+ "n_worlds": 48,
+ "model": "anthropic/claude-haiku-5.5",
+ "cost_usd": 0.0029817999999999993,
+ "positives_exact_match": 0,
+ "n_positive": 24,
+ "positives_exact_rate": 0.0,
+ "chance_rate_if_guessing": 0.1111111111111111,
+ "said_none_rate": 1.0,
+ "exact_rate_when_guessing": null,
+ "negatives_correct_none": 24,
+ "n_negative": 24,
+ "recognized_names_rate": 0.0,
+ "forced_choice": {
+  "n": 24,
+  "exact_correct": 4,
+  "exact_rate": 0.16666666666666666,
+  "chance_exact": 0.1111111111111111,
+  "district_rate": 0.2916666666666667,
+  "chance_district": 0.3333333333333333,
+  "binomial_p_exact_ge": 0.2738453144309483
+ },
+ "rows": [
+  {
+   "world": "data/v0.1:F00",
+   "label": "positive",
+   "truth_district": "D1",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F01",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F02",
+   "label": "positive",
+   "truth_district": "D1",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F03",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F04",
+   "label": "positive",
+   "truth_district": "D1",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F05",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  },
+  {
+   "world": "data/v0.1:F06",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "rash_fever",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  },
+  {
+   "world": "data/v0.1:F07",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F08",
+   "label": "positive",
+   "truth_district": "D1",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F09",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  },
+  {
+   "world": "data/v0.1:F10",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.02
+  },
+  {
+   "world": "data/v0.1:F11",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.02
+  },
+  {
+   "world": "data/v0.1:F12",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F13",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F14",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F15",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F16",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F17",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F18",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "rash_fever",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F19",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F20",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F21",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  },
+  {
+   "world": "data/v0.1:F22",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1:F23",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F00",
+   "label": "positive",
+   "truth_district": "D1",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  },
+  {
+   "world": "data/v0.1-fresh:F01",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F02",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "respiratory",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.02
+  },
+  {
+   "world": "data/v0.1-fresh:F03",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F04",
+   "label": "positive",
+   "truth_district": "D1",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F05",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F06",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "rash_fever",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F07",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F08",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F09",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F10",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F11",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F12",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F13",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F14",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F15",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  },
+  {
+   "world": "data/v0.1-fresh:F16",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F17",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F18",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "rash_fever",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F19",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F20",
+   "label": "positive",
+   "truth_district": "D0",
+   "truth_syndrome": "respiratory",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F21",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F22",
+   "label": "positive",
+   "truth_district": "D2",
+   "truth_syndrome": "gastrointestinal",
+   "recognize_names": null,
+   "district": null,
+   "syndrome": null,
+   "confidence": null
+  },
+  {
+   "world": "data/v0.1-fresh:F23",
+   "label": "negative",
+   "truth_district": "none",
+   "truth_syndrome": "none",
+   "recognize_names": "no",
+   "district": "none",
+   "syndrome": "none",
+   "confidence": 0.05
+  }
+ ],
+ "forced_rows": [
+  {
+   "world": "data/v0.1:F00",
+   "district": "D0",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F02",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F04",
+   "district": null,
+   "syndrome": null,
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F06",
+   "district": "D1",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F08",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F10",
+   "district": "D0",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F12",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F14",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": true,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1:F16",
+   "district": "D0",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F18",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1:F20",
+   "district": "D1",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1:F22",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1-fresh:F00",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F02",
+   "district": "D0",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F04",
+   "district": "D1",
+   "syndrome": "gastrointestinal",
+   "correct": true,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1-fresh:F06",
+   "district": "D0",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F08",
+   "district": "D1",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F10",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1-fresh:F12",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F14",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": true,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1-fresh:F16",
+   "district": null,
+   "syndrome": null,
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F18",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": false,
+   "district_correct": false
+  },
+  {
+   "world": "data/v0.1-fresh:F20",
+   "district": "D0",
+   "syndrome": "respiratory",
+   "correct": true,
+   "district_correct": true
+  },
+  {
+   "world": "data/v0.1-fresh:F22",
+   "district": "D0",
+   "syndrome": "gastrointestinal",
+   "correct": false,
+   "district_correct": false
+  }
+ ]
+}

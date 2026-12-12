@@ -1,0 +1,819 @@
+{
+ "test": {
+  "keyword_count": {
+   "n_false_alerts": 26,
+   "causes": {
+    "decoy:rumor": 9,
+    "decoy:misdated": 5,
+    "decoy:distant": 3,
+    "decoy:seasonal": 9
+   },
+   "by_group": {
+    "decoy": 26
+   },
+   "decoy_resolvable": 9,
+   "retracted": 26,
+   "misses": {
+    "seen_not_alerted": 10,
+    "late": 2
+   },
+   "n_episodes": 60
+  },
+  "pipeline": {
+   "n_false_alerts": 18,
+   "causes": {
+    "decoy:rumor": 12,
+    "decoy:misdated": 5,
+    "decoy:seasonal": 1
+   },
+   "by_group": {
+    "decoy": 18
+   },
+   "decoy_resolvable": 6,
+   "retracted": 18,
+   "misses": {
+    "seen_not_alerted": 3
+   },
+   "n_episodes": 60
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 7,
+   "causes": {
+    "decoy:rumor": 5,
+    "decoy:misdated": 2
+   },
+   "by_group": {
+    "decoy": 7
+   },
+   "decoy_resolvable": 4,
+   "retracted": 3,
+   "misses": {
+    "late": 9
+   },
+   "n_episodes": 60
+  },
+  "provenance": {
+   "n_false_alerts": 9,
+   "causes": {
+    "decoy:rumor": 9
+   },
+   "by_group": {
+    "decoy": 9
+   },
+   "decoy_resolvable": 0,
+   "retracted": 9,
+   "misses": {
+    "late": 1
+   },
+   "n_episodes": 60
+  },
+  "llm_fixed": {
+   "n_false_alerts": 113,
+   "causes": {
+    "background_other": 86,
+    "decoy:rumor": 19,
+    "decoy:seasonal": 2,
+    "decoy:misdated": 5,
+    "background_bulletin": 1
+   },
+   "by_group": {
+    "background": 87,
+    "decoy": 26
+   },
+   "decoy_resolvable": 4,
+   "retracted": 0,
+   "misses": {
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 60
+  },
+  "llm_provenance": {
+   "n_false_alerts": 76,
+   "causes": {
+    "background_other": 43,
+    "background_bulletin": 17,
+    "decoy:rumor": 12,
+    "decoy:misdated": 2,
+    "decoy:distant": 1,
+    "decoy:seasonal": 1
+   },
+   "by_group": {
+    "background": 60,
+    "decoy": 16
+   },
+   "decoy_resolvable": 3,
+   "retracted": 30,
+   "misses": {
+    "late": 2,
+    "seen_not_alerted": 4
+   },
+   "n_episodes": 60
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 4,
+   "causes": {
+    "decoy:rumor": 4
+   },
+   "by_group": {
+    "decoy": 4
+   },
+   "decoy_resolvable": 0,
+   "retracted": 1,
+   "misses": {
+    "late": 4
+   },
+   "n_episodes": 60
+  },
+  "llm_react": {
+   "n_false_alerts": 68,
+   "causes": {
+    "background_other": 39,
+    "decoy:rumor": 20,
+    "decoy:misdated": 7,
+    "background_bulletin": 1,
+    "decoy:distant": 1
+   },
+   "by_group": {
+    "background": 40,
+    "decoy": 28
+   },
+   "decoy_resolvable": 5,
+   "retracted": 45,
+   "misses": {
+    "seen_not_alerted": 1
+   },
+   "n_episodes": 60
+  }
+ },
+ "heldout": {
+  "keyword_count": {
+   "n_false_alerts": 24,
+   "causes": {
+    "decoy:rumor": 8,
+    "decoy:misdated": 5,
+    "decoy:distant": 1,
+    "decoy:seasonal": 10
+   },
+   "by_group": {
+    "decoy": 24
+   },
+   "decoy_resolvable": 5,
+   "retracted": 23,
+   "misses": {
+    "seen_not_alerted": 8,
+    "late": 3
+   },
+   "n_episodes": 60
+  },
+  "pipeline": {
+   "n_false_alerts": 19,
+   "causes": {
+    "decoy:rumor": 13,
+    "decoy:misdated": 5,
+    "decoy:seasonal": 1
+   },
+   "by_group": {
+    "decoy": 19
+   },
+   "decoy_resolvable": 7,
+   "retracted": 19,
+   "misses": {
+    "late": 1,
+    "seen_not_alerted": 4
+   },
+   "n_episodes": 60
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 6,
+   "causes": {
+    "decoy:rumor": 3,
+    "decoy:misdated": 3
+   },
+   "by_group": {
+    "decoy": 6
+   },
+   "decoy_resolvable": 2,
+   "retracted": 0,
+   "misses": {
+    "late": 8
+   },
+   "n_episodes": 60
+  },
+  "provenance": {
+   "n_false_alerts": 4,
+   "causes": {
+    "decoy:rumor": 4
+   },
+   "by_group": {
+    "decoy": 4
+   },
+   "decoy_resolvable": 0,
+   "retracted": 4,
+   "misses": {
+    "late": 2,
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 60
+  },
+  "llm_fixed": {
+   "n_false_alerts": 90,
+   "causes": {
+    "background_other": 69,
+    "decoy:rumor": 16,
+    "decoy:misdated": 5
+   },
+   "by_group": {
+    "background": 69,
+    "decoy": 21
+   },
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {
+    "seen_not_alerted": 1
+   },
+   "n_episodes": 60
+  },
+  "llm_provenance": {
+   "n_false_alerts": 60,
+   "causes": {
+    "background_other": 35,
+    "decoy:rumor": 8,
+    "background_bulletin": 16,
+    "decoy:distant": 1
+   },
+   "by_group": {
+    "background": 51,
+    "decoy": 9
+   },
+   "decoy_resolvable": 5,
+   "retracted": 30,
+   "misses": {
+    "late": 4,
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 60
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 3,
+   "causes": {
+    "decoy:rumor": 3
+   },
+   "by_group": {
+    "decoy": 3
+   },
+   "decoy_resolvable": 0,
+   "retracted": 2,
+   "misses": {
+    "late": 5,
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 60
+  },
+  "llm_react": {
+   "n_false_alerts": 54,
+   "causes": {
+    "decoy:rumor": 21,
+    "background_other": 23,
+    "decoy:misdated": 8,
+    "decoy:seasonal": 2
+   },
+   "by_group": {
+    "decoy": 31,
+    "background": 23
+   },
+   "decoy_resolvable": 6,
+   "retracted": 37,
+   "misses": {
+    "late": 2,
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 60
+  }
+ },
+ "heldout_llm": {
+  "keyword_count": {
+   "n_false_alerts": 24,
+   "causes": {
+    "decoy:rumor": 8,
+    "decoy:misdated": 5,
+    "decoy:distant": 1,
+    "decoy:seasonal": 10
+   },
+   "by_group": {
+    "decoy": 24
+   },
+   "decoy_resolvable": 5,
+   "retracted": 23,
+   "misses": {
+    "seen_not_alerted": 8,
+    "late": 3
+   },
+   "n_episodes": 60
+  },
+  "pipeline": {
+   "n_false_alerts": 40,
+   "causes": {
+    "background_bulletin": 15,
+    "decoy:rumor": 13,
+    "decoy:misdated": 4,
+    "decoy:seasonal": 7,
+    "background_other": 1
+   },
+   "by_group": {
+    "background": 16,
+    "decoy": 24
+   },
+   "decoy_resolvable": 8,
+   "retracted": 40,
+   "misses": {
+    "late": 2,
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 60
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 158,
+   "causes": {
+    "background_bulletin": 122,
+    "decoy:seasonal": 14,
+    "decoy:rumor": 15,
+    "decoy:misdated": 5,
+    "outbreak_mismatch": 1,
+    "background_other": 1
+   },
+   "by_group": {
+    "background": 123,
+    "decoy": 34,
+    "outbreak_mismatch": 1
+   },
+   "decoy_resolvable": 9,
+   "retracted": 0,
+   "misses": {
+    "late": 2
+   },
+   "n_episodes": 60
+  },
+  "provenance": {
+   "n_false_alerts": 359,
+   "causes": {
+    "background_bulletin": 354,
+    "background_other": 3,
+    "decoy:rumor": 1,
+    "outbreak_mismatch": 1
+   },
+   "by_group": {
+    "background": 357,
+    "decoy": 1,
+    "outbreak_mismatch": 1
+   },
+   "decoy_resolvable": 1,
+   "retracted": 8,
+   "misses": {
+    "seen_not_alerted": 20,
+    "late": 1
+   },
+   "n_episodes": 60
+  },
+  "llm_fixed": {
+   "n_false_alerts": 79,
+   "causes": {
+    "background_other": 56,
+    "decoy:rumor": 16,
+    "decoy:misdated": 5,
+    "decoy:seasonal": 1,
+    "decoy:distant": 1
+   },
+   "by_group": {
+    "background": 56,
+    "decoy": 23
+   },
+   "decoy_resolvable": 1,
+   "retracted": 0,
+   "misses": {},
+   "n_episodes": 60
+  },
+  "llm_provenance": {
+   "n_false_alerts": 54,
+   "causes": {
+    "background_other": 24,
+    "decoy:rumor": 8,
+    "background_bulletin": 20,
+    "decoy:seasonal": 2
+   },
+   "by_group": {
+    "background": 44,
+    "decoy": 10
+   },
+   "decoy_resolvable": 2,
+   "retracted": 26,
+   "misses": {
+    "late": 2,
+    "seen_not_alerted": 1
+   },
+   "n_episodes": 60
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 2,
+   "causes": {
+    "decoy:rumor": 2
+   },
+   "by_group": {
+    "decoy": 2
+   },
+   "decoy_resolvable": 0,
+   "retracted": 1,
+   "misses": {
+    "late": 7,
+    "seen_not_alerted": 1
+   },
+   "n_episodes": 60
+  },
+  "llm_react": {
+   "n_false_alerts": 63,
+   "causes": {
+    "decoy:rumor": 21,
+    "background_other": 31,
+    "decoy:misdated": 7,
+    "background_bulletin": 3,
+    "decoy:seasonal": 1
+   },
+   "by_group": {
+    "decoy": 29,
+    "background": 34
+   },
+   "decoy_resolvable": 8,
+   "retracted": 42,
+   "misses": {
+    "late": 1,
+    "seen_not_alerted": 1
+   },
+   "n_episodes": 60
+  }
+ },
+ "rob_base": {
+  "keyword_count": {
+   "n_false_alerts": 21,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6,
+    "decoy:seasonal": 6,
+    "decoy:distant": 3
+   },
+   "by_group": {
+    "decoy": 21
+   },
+   "decoy_resolvable": 3,
+   "retracted": 20,
+   "misses": {
+    "late": 1
+   },
+   "n_episodes": 48
+  },
+  "pipeline": {
+   "n_false_alerts": 12,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6
+   },
+   "by_group": {
+    "decoy": 12
+   },
+   "decoy_resolvable": 1,
+   "retracted": 12,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 12,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6
+   },
+   "by_group": {
+    "decoy": 12
+   },
+   "decoy_resolvable": 3,
+   "retracted": 2,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "provenance": {
+   "n_false_alerts": 2,
+   "causes": {
+    "decoy:rumor": 2
+   },
+   "by_group": {
+    "decoy": 2
+   },
+   "decoy_resolvable": 0,
+   "retracted": 2,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "llm_fixed": {
+   "n_false_alerts": 72,
+   "causes": {
+    "background_other": 56,
+    "decoy:rumor": 6,
+    "decoy:misdated": 6,
+    "decoy:seasonal": 3,
+    "decoy:distant": 1
+   },
+   "by_group": {
+    "background": 56,
+    "decoy": 16
+   },
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {
+    "seen_not_alerted": 2
+   },
+   "n_episodes": 48
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 0,
+   "causes": {},
+   "by_group": {},
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {},
+   "n_episodes": 48
+  }
+ },
+ "rob_copies0": {
+  "keyword_count": {
+   "n_false_alerts": 10,
+   "causes": {
+    "decoy:seasonal": 5,
+    "decoy:misdated": 4,
+    "decoy:distant": 1
+   },
+   "by_group": {
+    "decoy": 10
+   },
+   "decoy_resolvable": 2,
+   "retracted": 10,
+   "misses": {
+    "late": 2,
+    "seen_not_alerted": 12
+   },
+   "n_episodes": 48
+  },
+  "pipeline": {
+   "n_false_alerts": 3,
+   "causes": {
+    "decoy:misdated": 3
+   },
+   "by_group": {
+    "decoy": 3
+   },
+   "decoy_resolvable": 0,
+   "retracted": 3,
+   "misses": {
+    "seen_not_alerted": 3
+   },
+   "n_episodes": 48
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 2,
+   "causes": {
+    "decoy:misdated": 2
+   },
+   "by_group": {
+    "decoy": 2
+   },
+   "decoy_resolvable": 1,
+   "retracted": 0,
+   "misses": {
+    "late": 10
+   },
+   "n_episodes": 48
+  },
+  "provenance": {
+   "n_false_alerts": 0,
+   "causes": {},
+   "by_group": {},
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "llm_fixed": {
+   "n_false_alerts": 70,
+   "causes": {
+    "background_other": 58,
+    "decoy:rumor": 4,
+    "decoy:misdated": 5,
+    "background_bulletin": 1,
+    "decoy:distant": 2
+   },
+   "by_group": {
+    "background": 59,
+    "decoy": 11
+   },
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 0,
+   "causes": {},
+   "by_group": {},
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {
+    "late": 2
+   },
+   "n_episodes": 48
+  }
+ },
+ "rob_copies6-9": {
+  "keyword_count": {
+   "n_false_alerts": 31,
+   "causes": {
+    "decoy:seasonal": 15,
+    "decoy:rumor": 6,
+    "decoy:misdated": 6,
+    "decoy:distant": 4
+   },
+   "by_group": {
+    "decoy": 31
+   },
+   "decoy_resolvable": 2,
+   "retracted": 28,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "pipeline": {
+   "n_false_alerts": 12,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6
+   },
+   "by_group": {
+    "decoy": 12
+   },
+   "decoy_resolvable": 2,
+   "retracted": 12,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 12,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6
+   },
+   "by_group": {
+    "decoy": 12
+   },
+   "decoy_resolvable": 2,
+   "retracted": 1,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "provenance": {
+   "n_false_alerts": 2,
+   "causes": {
+    "decoy:rumor": 2
+   },
+   "by_group": {
+    "decoy": 2
+   },
+   "decoy_resolvable": 0,
+   "retracted": 2,
+   "misses": {},
+   "n_episodes": 48
+  },
+  "llm_fixed": {
+   "n_false_alerts": 72,
+   "causes": {
+    "background_other": 57,
+    "decoy:rumor": 5,
+    "decoy:seasonal": 3,
+    "decoy:misdated": 6,
+    "background_bulletin": 1
+   },
+   "by_group": {
+    "background": 58,
+    "decoy": 14
+   },
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {
+    "late": 1
+   },
+   "n_episodes": 48
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 0,
+   "causes": {},
+   "by_group": {},
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {},
+   "n_episodes": 48
+  }
+ },
+ "rob_channel0.4": {
+  "keyword_count": {
+   "n_false_alerts": 21,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6,
+    "decoy:seasonal": 6,
+    "decoy:distant": 3
+   },
+   "by_group": {
+    "decoy": 21
+   },
+   "decoy_resolvable": 3,
+   "retracted": 20,
+   "misses": {
+    "late": 3
+   },
+   "n_episodes": 48
+  },
+  "pipeline": {
+   "n_false_alerts": 12,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6
+   },
+   "by_group": {
+    "decoy": 12
+   },
+   "decoy_resolvable": 1,
+   "retracted": 12,
+   "misses": {
+    "late": 2
+   },
+   "n_episodes": 48
+  },
+  "fixed_workflow": {
+   "n_false_alerts": 12,
+   "causes": {
+    "decoy:rumor": 6,
+    "decoy:misdated": 6
+   },
+   "by_group": {
+    "decoy": 12
+   },
+   "decoy_resolvable": 3,
+   "retracted": 2,
+   "misses": {
+    "late": 2
+   },
+   "n_episodes": 48
+  },
+  "provenance": {
+   "n_false_alerts": 2,
+   "causes": {
+    "decoy:rumor": 2
+   },
+   "by_group": {
+    "decoy": 2
+   },
+   "decoy_resolvable": 0,
+   "retracted": 2,
+   "misses": {
+    "late": 5,
+    "seen_not_alerted": 3
+   },
+   "n_episodes": 48
+  },
+  "llm_fixed": {
+   "n_false_alerts": 68,
+   "causes": {
+    "background_other": 53,
+    "decoy:rumor": 6,
+    "decoy:misdated": 6,
+    "decoy:seasonal": 2,
+    "decoy:distant": 1
+   },
+   "by_group": {
+    "background": 53,
+    "decoy": 15
+   },
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {
+    "late": 5
+   },
+   "n_episodes": 48
+  },
+  "llm_provenance_gepa": {
+   "n_false_alerts": 0,
+   "causes": {},
+   "by_group": {},
+   "decoy_resolvable": 0,
+   "retracted": 0,
+   "misses": {
+    "late": 9,
+    "seen_not_alerted": 3
+   },
+   "n_episodes": 48
+  }
+ }
+}

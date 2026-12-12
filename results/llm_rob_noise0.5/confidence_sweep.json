@@ -1,0 +1,256 @@
+{
+ "note": "Approximate curves: alerts below a self-reported confidence cutoff are dropped from one saved run and the run is rescored. Test split only.",
+ "data": "data/robust/noise0.5",
+ "agents": {
+  "llm_fixed": {
+   "n_episodes": 48,
+   "points": [
+    {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 1.3888888888888888,
+     "false_alerts": 28,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.35,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 1.3888888888888888,
+     "false_alerts": 28,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.4,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 1.3392857142857142,
+     "false_alerts": 27,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.45,
+     "timely_recall": 0.875,
+     "fa_per_100dd": 1.0912698412698412,
+     "false_alerts": 22,
+     "timely_events": 21,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.5,
+     "timely_recall": 0.8333333333333334,
+     "fa_per_100dd": 0.8928571428571429,
+     "false_alerts": 18,
+     "timely_events": 20,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.55,
+     "timely_recall": 0.7083333333333334,
+     "fa_per_100dd": 0.7440476190476191,
+     "false_alerts": 15,
+     "timely_events": 17,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.6,
+     "timely_recall": 0.5416666666666666,
+     "fa_per_100dd": 0.44642857142857145,
+     "false_alerts": 9,
+     "timely_events": 13,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.65,
+     "timely_recall": 0.2916666666666667,
+     "fa_per_100dd": 0.24801587301587302,
+     "false_alerts": 5,
+     "timely_events": 7,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.7,
+     "timely_recall": 0.25,
+     "fa_per_100dd": 0.1984126984126984,
+     "false_alerts": 4,
+     "timely_events": 6,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.75,
+     "timely_recall": 0.25,
+     "fa_per_100dd": 0.0992063492063492,
+     "false_alerts": 2,
+     "timely_events": 6,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.8,
+     "timely_recall": 0.20833333333333334,
+     "fa_per_100dd": 0.0992063492063492,
+     "false_alerts": 2,
+     "timely_events": 5,
+     "n_events": 24
+    },
+    {
+     "cutoff": 1.01,
+     "timely_recall": 0.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 0,
+     "n_events": 24
+    }
+   ],
+   "best_within": {
+    "0.1": {
+     "cutoff": 0.75,
+     "timely_recall": 0.25,
+     "fa_per_100dd": 0.0992063492063492,
+     "false_alerts": 2,
+     "timely_events": 6,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.6,
+     "timely_recall": 0.5416666666666666,
+     "fa_per_100dd": 0.44642857142857145,
+     "false_alerts": 9,
+     "timely_events": 13,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.5,
+     "timely_recall": 0.8333333333333334,
+     "fa_per_100dd": 0.8928571428571429,
+     "false_alerts": 18,
+     "timely_events": 20,
+     "n_events": 24
+    }
+   },
+   "val_selected": {
+    "0.1": {
+     "cutoff": 1.01,
+     "timely_recall": 0.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 0,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.75,
+     "timely_recall": 0.25,
+     "fa_per_100dd": 0.0992063492063492,
+     "false_alerts": 2,
+     "timely_events": 6,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.7,
+     "timely_recall": 0.25,
+     "fa_per_100dd": 0.1984126984126984,
+     "false_alerts": 4,
+     "timely_events": 6,
+     "n_events": 24
+    }
+   }
+  },
+  "llm_provenance_gepa": {
+   "n_episodes": 48,
+   "points": [
+    {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.8,
+     "timely_recall": 0.7083333333333334,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 17,
+     "n_events": 24
+    },
+    {
+     "cutoff": 0.85,
+     "timely_recall": 0.20833333333333334,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 5,
+     "n_events": 24
+    },
+    {
+     "cutoff": 1.01,
+     "timely_recall": 0.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 0,
+     "n_events": 24
+    }
+   ],
+   "best_within": {
+    "0.1": {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.0,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    }
+   },
+   "val_selected": {
+    "0.1": {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "0.5": {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    },
+    "1.0": {
+     "cutoff": 0.6,
+     "timely_recall": 1.0,
+     "fa_per_100dd": 0.0,
+     "false_alerts": 0,
+     "timely_events": 24,
+     "n_events": 24
+    }
+   }
+  }
+ }
+}

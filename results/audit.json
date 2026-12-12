@@ -1,0 +1,51 @@
+{
+ "factual_consistency": {
+  "location": {
+   "pass": 2732,
+   "checked": 2732
+  },
+  "syndrome": {
+   "pass": 2372,
+   "checked": 2372
+  },
+  "witness": {
+   "pass": 637,
+   "checked": 637
+  },
+  "count": {
+   "pass": 102,
+   "checked": 102
+  },
+  "polarity": {
+   "pass": 360,
+   "checked": 360
+  },
+  "no_hidden_vocab": {
+   "pass": 40102,
+   "checked": 40102
+  },
+  "docs_all_pass": 40102,
+  "docs": 40102,
+  "docs_with_claims": 2732
+ },
+ "temporal_leakage": {
+  "checks": 144188,
+  "violations": 0,
+  "future_opens_blocked": 4680,
+  "hidden_field_violations": 0
+ },
+ "label_leakage": {
+  "metadata": {
+   "auc": 0.4466666666666667,
+   "accuracy": 0.475
+  },
+  "ordinary_bow": {
+   "auc": 0.27,
+   "accuracy": 0.3
+  },
+  "claim_bow_positive_control": {
+   "auc": 1.0,
+   "accuracy": 1.0
+  }
+ }
+}

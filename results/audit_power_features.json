@@ -1,0 +1,182 @@
+{
+ "copies0": {
+  "n_episodes": 192,
+  "features": {
+   "n_docs": {
+    "mean_positive": 305.4375,
+    "mean_negative": 302.7083333333333,
+    "auc": 0.6209852430555555
+   },
+   "feed_per_day": {
+    "mean_positive": 13.3125,
+    "mean_negative": 13.16889880952381,
+    "auc": 0.56640625
+   },
+   "mean_length": {
+    "mean_positive": 101.97637983862144,
+    "mean_negative": 99.92868556728365,
+    "auc": 0.6329210069444444
+   },
+   "share_news": {
+    "mean_positive": 0.3158414929239892,
+    "mean_negative": 0.31538069582817685,
+    "auc": 0.5145941840277778
+   },
+   "share_forum": {
+    "mean_positive": 0.36840188046255723,
+    "mean_negative": 0.3712081008399448,
+    "auc": 0.40972222222222227
+   },
+   "share_notice": {
+    "mean_positive": 0.12903027210638915,
+    "mean_negative": 0.12967108960323978,
+    "auc": 0.4836697048611111
+   },
+   "share_health_office": {
+    "mean_positive": 0.026377177415149593,
+    "mean_negative": 0.026925321797665217,
+    "auc": 0.4203559027777778
+   },
+   "share_aggregator": {
+    "mean_positive": 0.09770790667922342,
+    "mean_negative": 0.09568056054371936,
+    "auc": 0.5403645833333334
+   },
+   "share_national": {
+    "mean_positive": 0.06264127041269144,
+    "mean_negative": 0.06113423138725397,
+    "auc": 0.5919053819444444
+   },
+   "cite_rate": {
+    "mean_positive": 0.07573835400549601,
+    "mean_negative": 0.0710569050808602,
+    "auc": 0.6060112847222222
+   },
+   "reply_rate": {
+    "mean_positive": 0.003437972765231392,
+    "mean_negative": 0.004431038467508137,
+    "auc": 0.3825412326388889
+   }
+  }
+ },
+ "copies6-9": {
+  "n_episodes": 192,
+  "features": {
+   "n_docs": {
+    "mean_positive": 333.4791666666667,
+    "mean_negative": 327.6770833333333,
+    "auc": 0.70849609375
+   },
+   "feed_per_day": {
+    "mean_positive": 15.189732142857144,
+    "mean_negative": 14.803571428571429,
+    "auc": 0.673828125
+   },
+   "mean_length": {
+    "mean_positive": 127.6982233292694,
+    "mean_negative": 122.42062223331004,
+    "auc": 0.7363281250000001
+   },
+   "share_news": {
+    "mean_positive": 0.2891812091389184,
+    "mean_negative": 0.29396163503840417,
+    "auc": 0.3420138888888889
+   },
+   "share_forum": {
+    "mean_positive": 0.34476729029046066,
+    "mean_negative": 0.351963260565487,
+    "auc": 0.3135850694444445
+   },
+   "share_notice": {
+    "mean_positive": 0.1181445539939619,
+    "mean_negative": 0.12075117656489824,
+    "auc": 0.3930121527777778
+   },
+   "share_health_office": {
+    "mean_positive": 0.023901718951098022,
+    "mean_negative": 0.024588064816166058,
+    "auc": 0.38460286458333337
+   },
+   "share_aggregator": {
+    "mean_positive": 0.16328883274160969,
+    "mean_negative": 0.14792123850874872,
+    "auc": 0.7580295138888888
+   },
+   "share_national": {
+    "mean_positive": 0.06071639488395131,
+    "mean_negative": 0.060814624506295704,
+    "auc": 0.5074327256944444
+   },
+   "cite_rate": {
+    "mean_positive": 0.12128743191075231,
+    "mean_negative": 0.11035583073341171,
+    "auc": 0.7285156250000001
+   },
+   "reply_rate": {
+    "mean_positive": 0.007499142477191037,
+    "mean_negative": 0.00827659448639895,
+    "auc": 0.3879123263888889
+   }
+  }
+ },
+ "base": {
+  "n_episodes": 192,
+  "features": {
+   "n_docs": {
+    "mean_positive": 316.9479166666667,
+    "mean_negative": 315.7604166666667,
+    "auc": 0.5609266493055556
+   },
+   "feed_per_day": {
+    "mean_positive": 13.92485119047619,
+    "mean_negative": 13.951636904761907,
+    "auc": 0.4857855902777778
+   },
+   "mean_length": {
+    "mean_positive": 111.25937941121246,
+    "mean_negative": 110.80820970983434,
+    "auc": 0.5458984375
+   },
+   "share_news": {
+    "mean_positive": 0.3058836833633812,
+    "mean_negative": 0.3049444376130306,
+    "auc": 0.5289713541666666
+   },
+   "share_forum": {
+    "mean_positive": 0.3643601524693503,
+    "mean_negative": 0.36520894459262143,
+    "auc": 0.4666883680555556
+   },
+   "share_notice": {
+    "mean_positive": 0.12420606122128257,
+    "mean_negative": 0.12463881674327089,
+    "auc": 0.4974500868055556
+   },
+   "share_health_office": {
+    "mean_positive": 0.025340834763696602,
+    "mean_negative": 0.02554327347340916,
+    "auc": 0.46902126736111105
+   },
+   "share_aggregator": {
+    "mean_positive": 0.1163561595366111,
+    "mean_negative": 0.11595988629281485,
+    "auc": 0.5150824652777778
+   },
+   "share_national": {
+    "mean_positive": 0.06385310864567828,
+    "mean_negative": 0.06370464128485306,
+    "auc": 0.5047200520833334
+   },
+   "cite_rate": {
+    "mean_positive": 0.09283672804248937,
+    "mean_negative": 0.0919852957444337,
+    "auc": 0.5341254340277779
+   },
+   "reply_rate": {
+    "mean_positive": 0.008316999867387409,
+    "mean_negative": 0.008115682984899094,
+    "auc": 0.48980034722222227
+   }
+  }
+ }
+}

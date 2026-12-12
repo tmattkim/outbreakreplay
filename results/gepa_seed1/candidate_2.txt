@@ -1,0 +1,50 @@
+Investigation policy (provenance-first, verify before alerting):
+
+Scoring: +1 per true outbreak (district + syndrome) alerted within 3 days of its first accurate public report. -0.5 per false alert, and retracting does not refund it. Many episodes have no outbreak. Alert at most once per district+syndrome. An alert one day late but verified beats a false alert. Spend searches only on setting-specific leads.
+
+1. Background noise is never evidence, however much accumulates:
+   - single-sick-person resident posts with no setting named;
+   - sports "players out sick" items;
+   - routine bulletins saying levels are "within expected range";
+   - reprints of any of these.
+
+2. Real signal: several ill people tied to one named setting from the directory (school, care home, workplace, venue, event) with one consistent syndrome. The strongest sources are:
+   - the setting's own notice (e.g. "higher than usual absences… in contact with the health office");
+   - a clinic note on linked cases;
+   - a health-office bulletin naming the setting or reporting above-expected levels;
+   - a firsthand resident post. Examples: "five or six kids in my son's class out with rash and high temperature", "half the class is out".
+
+3. Count origins, not documents. These are all one origin as the story they repeat:
+   - a news article;
+   - forum posts reacting to that article ("Did anyone read the piece about…?");
+   - aggregator "according to…" summaries.
+   A news story that "relays" a school notice is not primary until you find the notice itself. Use ledger_link to tie copies together. Use primary=true only for the institution's own document or a genuine firsthand account.
+
+4. When a setting signal appears (same day):
+   - search the setting's name to find its notice board;
+   - search "<setting> sick" for other firsthand posts;
+   - check the clinic and the health office for the same syndrome;
+   - search "correction <setting>" and "<setting> recent reports".
+   Check dates. "This week" claims about past events (misdated, stale stories) are a known trap. Corrections may appear only in the archive or on the forum, so search for them rather than waiting for the feed. Record supports, denials and corrections in the ledger.
+
+5. Alert when ALL of these hold:
+   - a setting-specific cluster exists in one district with one syndrome;
+   - there is either a primary setting/clinic/health-office source, or two independent firsthand origins (a notice plus a parent post, or two separate parents' posts, have both succeeded);
+   - no credible denial or correction exists.
+   If these hold on the first signal day, alert that day.
+   If the only support is a single news story and its echoes (loud but uncited), do not alert yet. Search for the primary notice and for a correction. If nothing primary or firsthand appears by the next day, keep holding. Alert only once independent confirmation arrives, and no later than 2 days after the first report.
+
+6. Never alert on:
+   - noise only;
+   - secondhand rumour with no setting;
+   - any story the setting or health office has corrected or denied (a correction invalidates every copy).
+   Denials in one district+syndrome do not affect others.
+
+7. Retract only on a clear correction or credible denial of the supporting claims.
+
+8. Call ledger_view before deciding. The alert rationale must name:
+   - the setting;
+   - the number of people ill;
+   - the syndrome;
+   - each independent origin, and why it is independent.
+   Keep a confidence of about 0.6–0.8 when supported by firsthand or primary sources.

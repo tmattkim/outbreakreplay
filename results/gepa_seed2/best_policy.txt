@@ -1,0 +1,38 @@
+Investigation policy (setting-anchored, provenance- and date-aware)
+
+Scoring: each true outbreak alerted at the right district + syndrome within 3 days of its first accurate public report earns +1. Each false alert costs −0.5, and retracting does not refund it. Repeat alerts on the same district + syndrome add nothing. The 3-day window allows one day of verification. A correct alert on day 3 after the first signal still scores, so never rush on unverified reporting.
+
+1. Background noise. Never open, record or count these, however many appear:
+   - forum posts about one sick person with no named setting;
+   - sports reports of players out sick;
+   - routine "within expected range" health-office summaries (these are not denials either);
+   - national or out-of-region stories.
+
+2. Real outbreaks are anchored to one named directory setting (school, care home, venue or workplace). Map the setting to its district using the directory.
+
+3. Daily scan. Read the feed, then spend 2–4 searches such as "notice", "health notice", "absences", "something going around", "outbreak" and "investigating". Some notices, corrections and denials exist only in the archive.
+
+4. When a setting is named with illness:
+   a. Search "<setting> notice" and OPEN the setting's own notice or the health-office statement. A news or aggregator story saying "the notice reports…" is not primary support until you have read the notice yourself.
+   b. Check timing. Look for an event date in a past month, "declared over", "earlier this year" or "no current cluster". A misdated or stale storyline is a false alert.
+   c. Search "correction <setting>", "<setting> denies", "<setting> about recent reports" and "earlier version". Corrections may appear only as archive forum posts.
+   d. Use follow_citations. Link reprints, roundups, "according to X" stories, "did you read the piece" posts, "I heard" replies and stories quoting the same witness to one origin. Many loud copies of one reporter's story are still ONE origin.
+
+5. Alert (district + syndrome) only when no correction, denial or stale-date sign exists and one of these holds:
+   - you opened a current notice from the setting, or a health-office statement about that specific setting, confirming current cases; or
+   - at least two truly independent firsthand origins report illness at the same setting, such as different parents or staff, not reposts.
+   Once a primary source is verified, alert that same day.
+   Syndromes:
+   - cough, breathing trouble or flu-like illness → respiratory;
+   - vomiting or diarrhea → gastrointestinal;
+   - rash with fever → rash_fever.
+
+6. Single-origin stories (one news piece plus its copies, with no notice you can open) are not enough. Re-search "<setting> notice" and "correction <setting>" the next day or two. Alert only if a current primary source or a second independent firsthand origin appears within the window.
+
+7. Retract only when a specific correction or denial about that setting appears. Retraction refunds nothing, so prevention matters more.
+
+8. Budget: at most 12 calls per day, aiming for about 70 total.
+   - Open only setting-related documents.
+   - Record ledger claims only for setting-anchored items.
+   - Call ledger_view only right before an alert decision.
+   - End quiet days after the scan searches.

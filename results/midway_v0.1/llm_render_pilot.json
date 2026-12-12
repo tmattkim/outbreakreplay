@@ -1,0 +1,73 @@
+{
+ "episodes": [
+  "F05-quiet",
+  "F06-quiet",
+  "F09-quiet",
+  "F11-quiet"
+ ],
+ "docs": 50,
+ "all_pass": 49,
+ "all_pass_rate": 0.98,
+ "checks": {
+  "location": "49/50",
+  "syndrome": "41/42",
+  "witness": "3/3",
+  "count": "2/2",
+  "polarity": "8/8",
+  "no_hidden_vocab": "50/50"
+ },
+ "failures": {
+  "location|national_pickup": 1,
+  "syndrome|national_pickup": 1
+ },
+ "cost_usd": 0.024446300000000004,
+ "examples": [
+  {
+   "episode": "F06-quiet",
+   "kind": "forum_observation",
+   "title": "Rash and Fever Reported at Nouzou Middle School",
+   "body": "Friday, September 03. I am sharing what I was told so neighbors are aware. Ravi Nakamura, a parent, states that there is a rash and fever syndrome at Nouzou Middle School in the Vetheithaen Crossing district. Ravi gave the count as 3. The symptoms he describes are a skin rash and a fever. I am passing this along as Ravi reported it to me. If you have information about this, please reply here so others can see it.",
+   "checks": {
+    "no_hidden_vocab": true,
+    "location": true,
+    "syndrome": true,
+    "witness": true
+   }
+  },
+  {
+   "episode": "F06-quiet",
+   "kind": "news_cluster_report",
+   "title": "Nouzou Middle School Reports Differing Counts of Rash and Fever Cases",
+   "body": "Saturday, September 04. Differing accounts have emerged about rash and fever cases at Nouzou Middle School in Vetheithaen Crossing. Parent Ravi Nakamura said he is aware of 3 cases involving rash and fever. The school office put the number at 4 cases. Grace Quintero, a father, said he is aware of 5 cases of rash and fever. The figures are reported as each source provided them.",
+   "checks": {
+    "no_hidden_vocab": true,
+    "location": true,
+    "syndrome": true,
+    "witness": true
+   }
+  },
+  {
+   "episode": "F09-quiet",
+   "kind": "forum_observation",
+   "title": "Reported Rash and Fever Cases at Cuzeim Middle School",
+   "body": "I want to pass along what I was told about Cuzeim Middle School in the Queirobre Basin district. Brandon Marchetti, a parent, reported a count of 9 cases involving a rash and fever. He shared this with me, and I am repeating it as he described it. I have not confirmed these details myself, so please keep that in mind as you read. If you have information or are a parent at the school, please contact the school directly. I also encourage you to share this post with other families so everyone stays informed.",
+   "checks": {
+    "no_hidden_vocab": true,
+    "location": true,
+    "syndrome": true,
+    "witness": true
+   }
+  },
+  {
+   "episode": "F09-quiet",
+   "kind": "notice_denial",
+   "title": "Cuzeim Middle School Notice: No Reports of Unusual Illness",
+   "body": "Posted Thursday, November 04. The school office at Cuzeim Middle School states that there are no reports of unusual illness at the school. Specifically, the office has no reports of cases involving a rash and fever. Students and families in the Queirobre Basin district who have questions are asked to contact the school office directly. Any further updates will be shared on this notice board.",
+   "checks": {
+    "no_hidden_vocab": true,
+    "location": true,
+    "polarity": true
+   }
+  }
+ ]
+}

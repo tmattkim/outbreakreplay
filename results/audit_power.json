@@ -1,0 +1,71 @@
+{
+ "copies0": {
+  "n_episodes": 192,
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.6802300347222222,
+    "accuracy": 0.625
+   },
+   "ordinary_bow": {
+    "auc": 0.4422743055555556,
+    "accuracy": 0.46875
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.6802300347222222,
+   "null_mean": 0.4798841145833333,
+   "null_95": 0.5728027343749998,
+   "p_value": 0.001996007984031936
+  }
+ },
+ "copies6-9": {
+  "n_episodes": 192,
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.7351345486111112,
+    "accuracy": 0.703125
+   },
+   "ordinary_bow": {
+    "auc": 0.4724392361111111,
+    "accuracy": 0.4947916666666667
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.7351345486111112,
+   "null_mean": 0.4749637586805556,
+   "null_95": 0.5780002170138887,
+   "p_value": 0.001996007984031936
+  }
+ },
+ "base": {
+  "n_episodes": 192,
+  "label_leakage": {
+   "metadata": {
+    "auc": 0.4823133680555556,
+    "accuracy": 0.5364583333333334
+   },
+   "ordinary_bow": {
+    "auc": 0.4180772569444445,
+    "accuracy": 0.4635416666666667
+   },
+   "claim_bow_positive_control": {
+    "auc": 1.0,
+    "accuracy": 1.0
+   }
+  },
+  "metadata_permutation": {
+   "observed_auc": 0.4823133680555556,
+   "null_mean": 0.4786916232638889,
+   "null_95": 0.5673448350694442,
+   "p_value": 0.500998003992016
+  }
+ }
+}
